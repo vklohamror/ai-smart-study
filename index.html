@@ -1,55 +1,246 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10142b">
-<title>AI Smart Study — Advanced Learning</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Study</title>
 <style>
-:root{--bg:#0b1020;--panel:#151c35;--panel2:#1b2443;--text:#f4f6ff;--muted:#aab4d2;--accent:#8b7cff;--cyan:#5bd6e7;--line:#2b3659;--ok:#55d6a3;--warn:#ffca6a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2450 0,#0b1020 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}input,select,textarea{font-size:16px}button{cursor:pointer;border:0}header{position:sticky;top:0;z-index:5;background:#0c1122eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 15px;display:flex;align-items:center;justify-content:center}.brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:25px;text-align:center}.logo{height:48px;width:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--cyan));font-size:25px}.topbtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:12px}.wrap{max-width:1160px;margin:0 auto;padding:22px;width:100%}.hero{text-align:center;padding:30px;border:1px solid #414b78;border-radius:22px;background:linear-gradient(135deg,#292f64,#192344 60%,#17384a);box-shadow:0 14px 34px #0002}.hero h1{font-size:32px;margin:0 0 8px}.hero p{margin:0;color:#d2d9f7;line-height:1.5}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}.chip{background:#111a35a8;border:1px solid #56628e;padding:6px 10px;border-radius:999px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.stat strong{display:block;font-size:27px}.stat small{color:var(--muted)}.sectiontitle{margin:22px 0 12px;font-size:20px;font-weight:750;text-align:center}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1050px;margin:0 auto}.tile{min-height:140px;text-align:center;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;transition:.15s}.tile:active{transform:scale(.98)}.tile .emoji{font-size:30px}.tile b{display:block;margin:7px 0 4px}.tile small{color:var(--muted);line-height:1.4}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px auto;max-width:1000px}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}select,input,textarea{width:100%;background:#0e1530;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}textarea{min-height:120px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.primary{background:linear-gradient(135deg,var(--accent),#5d9dff);color:white;border-radius:12px;padding:12px 16px;font-weight:700}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 14px}.answer{white-space:pre-wrap;line-height:1.65}.answer h3{margin:5px 0}.loading{color:var(--cyan)}.small{font-size:12px;color:var(--muted)}.record{padding:10px 0;border-bottom:1px solid var(--line)}.record:last-child{border-bottom:0}.tag{display:inline-block;border-radius:999px;background:#28365e;padding:3px 8px;font-size:11px;color:#c9d5ff;margin-right:5px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 10px}.navrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.error{color:#ffb6b6}.quizq{background:#0e1530;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.quizq h4{margin:0 0 10px;line-height:1.5}.quizopt{display:flex;align-items:flex-start;gap:9px;padding:9px;margin:5px 0;background:#18213e;border:1px solid #334165;border-radius:10px;cursor:pointer}.quizopt input{width:auto;margin-top:3px}.quizfeedback{margin-top:8px;font-size:14px;line-height:1.5;padding:10px;border-radius:10px;background:#18213e}.success{color:var(--ok)}.error{color:#ff9696}.quizopt.correct-option{border-color:#39b981;background:#153d32}.quizopt.wrong-option{border-color:#ef6b75;background:#46252d}.quiz-progress{position:sticky;top:70px;z-index:2;background:#111a35;border:1px solid var(--line);padding:10px 12px;border-radius:12px;margin:10px 0}.quiz-progress-track{height:7px;background:#2b3659;border-radius:8px;overflow:hidden;margin-top:7px}.quiz-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .2s}@media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:36px}.wrap{padding:26px}}@media(max-width:520px){.brand{font-size:22px}.logo{height:44px;width:44px}.quiz-progress{top:64px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:10px 6px}.stat strong{font-size:19px}.formgrid{grid-template-columns:1fr}.hero{padding:19px 14px}.hero h1{font-size:25px}.wrap{padding:12px}.tile{min-height:120px;padding:12px}.card{padding:15px}.sectiontitle{font-size:18px}}
-</style></head>
+:root{--bg:#080a10;--panel:#121722;--panel2:#171e2c;--line:#283244;--muted:#a5afc0;--orange:#ff8a1f;--orange2:#ffb12e;--white:#f7f8fb;--green:#35c982;--red:#ff6868}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;padding:0 0 92px;font-family:Arial,'Noto Sans Devanagari',sans-serif;background:radial-gradient(ellipse at 15% 0%,#251607 0,transparent 34%),var(--bg);color:var(--white);line-height:1.5}.container{max-width:760px;margin:auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(8,10,16,.94);backdrop-filter:blur(14px);border-bottom:1px solid #242a35;padding:12px 0}.brand{display:flex;align-items:center;gap:12px}.brand-logo{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#ffb22e,#f36c13);box-shadow:0 0 22px #ff8a1f55;font-size:25px}.brand-name{font-size:19px;font-weight:800;letter-spacing:.1px}.brand-name span{color:var(--orange)}.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.hero{position:relative;overflow:hidden;margin:20px 0 14px;padding:25px 20px;border:1px solid #a75d2677;border-radius:23px;background:radial-gradient(circle at 88% 45%,#68320d 0,transparent 34%),linear-gradient(115deg,#261407,#111722 68%);box-shadow:0 12px 34px #0008}.hero:after{content:'✦';position:absolute;right:23px;top:5px;font-size:95px;color:#ff9b2730}.hero-kicker{font-size:11px;color:#ffb65e;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(25px,6vw,35px);line-height:1.25;margin:9px 0;color:#fff}.hero h1 span{color:var(--orange)}.hero p{max-width:470px;margin:0;color:#c4cbd6;font-size:14px}.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.chip{border:1px solid #ffffff22;background:#ffffff0d;padding:6px 10px;border-radius:30px;font-size:11px;color:#e5e9ef}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 24px}.stat{padding:14px 8px;text-align:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#171f30,#10151f);box-shadow:0 7px 18px #0004}.stat-icon{font-size:20px}.stat strong{display:block;font-size:24px;margin:2px 0;color:#fff}.stat small{font-size:11px;color:var(--muted)}
+.section-heading{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:18px}.section-heading:before{content:'';width:4px;height:22px;border-radius:8px;background:var(--orange)}.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:18px}.feature{min-height:130px;padding:16px 14px;border:1px solid #30394a;border-radius:18px;background:linear-gradient(145deg,#1a202c,#10151e);box-shadow:inset 0 1px #ffffff0b,0 8px 20px #0003;cursor:pointer;text-align:left;transition:.2s}.feature:active{transform:scale(.98);border-color:var(--orange)}.feature .emoji{font-size:27px;margin-bottom:8px}.feature strong{display:block;font-size:15px;color:#f8f9fc}.feature p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.45}.feature .arrow{float:right;color:var(--orange);font-size:19px}
+.card{background:linear-gradient(145deg,#151c29,#10151f);padding:18px;border-radius:19px;margin:14px 0;border:1px solid var(--line);box-shadow:0 9px 24px #0003}.card h2{font-size:19px;margin:0 0 12px}.card h3{font-size:15px;margin:20px 0 9px;color:#f1f3f7}.mode{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.mode button{margin:0;min-height:48px}.mode button.active{background:linear-gradient(135deg,var(--orange),#e86b12);color:#1a1007;border-color:#ffb14d}.mode button:not(.active){background:#202a3a;color:#e7ebf2}
+label{display:block;margin:14px 0 7px;font-weight:700;font-size:13px;color:#dfe4ed}select,input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #354154;background:#0c121d;color:white;font-size:15px;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff8a1f22}textarea{min-height:110px;resize:vertical}button{width:100%;padding:13px;margin-top:12px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}button:disabled{opacity:.5}.primary{background:linear-gradient(135deg,var(--orange2),#f07816);color:#1b1108;box-shadow:0 5px 16px #ff8a1f33}.secondary{background:#263246;color:white;border-color:#35445c}.progress-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.progress-item{background:#0c121d;padding:12px 7px;border-radius:13px;text-align:center;border:1px solid #293447}.progress-label{font-size:11px;color:var(--muted)}.progress-number{font-size:22px;font-weight:800;color:var(--orange2);margin:5px 0}.history-item{background:#0c121d;padding:12px;border-radius:12px;margin:9px 0;border:1px solid #293447}.history-item p{margin:5px 0;color:#c6ceda;font-size:13px}.progress-note{font-size:12px;color:var(--muted);line-height:1.7}.quiz-question{background:#0c121d;padding:14px;border-radius:13px;margin:14px 0;border:1px solid #293447}.quiz-option{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;background:#182131;border-radius:10px;cursor:pointer;font-weight:normal}.quiz-option input{width:18px;height:18px;padding:0;flex-shrink:0;accent-color:var(--orange)}.correct{border:1px solid var(--green);background:#123b32}.wrong{border:1px solid var(--red);background:#421f2b}.explanation{color:#c6d0ed;margin-top:10px;line-height:1.6}.score{background:#192541;padding:18px;border-radius:14px;margin:15px 0;text-align:center}.score h2{color:var(--orange2)}.report-bar{height:8px;background:#263246;border-radius:20px;overflow:hidden;margin:8px 0}.report-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:20px}.achievement{display:inline-block;background:#292217;border:1px solid #87521f;padding:8px 10px;border-radius:20px;margin:5px 4px 5px 0;font-size:12px}.weak{border-color:#a85a5a}#answerCard{display:none}#status{color:#ffbd70;margin-bottom:10px}.answer-text{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}.error{color:#ff8585}footer{text-align:center;color:#a4adba;padding:23px 10px;font-size:11px}.footer-brand{color:var(--orange2);font-weight:700}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(9,12,18,.96);border-top:1px solid #303746;backdrop-filter:blur(18px);display:flex;justify-content:center}.nav-inner{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav-link{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;color:#aeb7c5;text-decoration:none;font-size:10px;border-radius:12px}.nav-link b{font-size:19px}.nav-link.active{color:var(--orange2);background:#ff8a1f16}
+@media(min-width:600px){.container{padding:0 22px}.hero{padding:32px}.feature{min-height:145px}.progress-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:360px){.container{padding:0 12px}.hero{padding:20px 15px}.feature{padding:13px 11px;min-height:122px}.feature strong{font-size:13px}.stats{gap:6px}.stat strong{font-size:21px}}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">🎓</div><span>AI Smart Study</span></div></header>
-<main class="wrap">
-<section class="hero"><h1>आपका AI पढ़ाई साथी</h1><p>सीखें • समझें • अभ्यास करें • अपनी प्रगति देखें — एक ही जगह।</p><div class="chips"><span class="chip">📘 कक्षा 1–12</span><span class="chip">🤖 AI शिक्षक</span><span class="chip">📝 अभ्यास</span><span class="chip">📈 प्रगति</span></div></section>
-<div class="stats"><div class="stat"><strong id="testsCount">0</strong><small>टेस्ट / अभ्यास</small></div><div class="stat"><strong id="qCount">0</strong><small>सवाल किए</small></div><div class="stat"><strong id="avgScore">—</strong><small>औसत स्कोर</small></div></div>
-<section id="home"><div class="sectiontitle">📚 पढ़ाई शुरू करें</div><div class="tiles">
-<button class="tile" onclick="openMode('question')"><span class="emoji">🤖</span><b>AI शिक्षक से पूछें</b><small>किसी भी सवाल का आसान हल</small></button>
-<button class="tile" onclick="openMode('chapter')"><span class="emoji">📖</span><b>अध्याय समझें</b><small>सरल भाषा में पूरा टॉपिक</small></button>
-<button class="tile" onclick="openMode('mcq')"><span class="emoji">📝</span><b>MCQ अभ्यास</b><small>विषय अनुसार प्रश्न और उत्तर</small></button>
-<button class="tile" onclick="openMode('daily')"><span class="emoji">⏱️</span><b>डेली टेस्ट</b><small>5 सवालों का दैनिक अभ्यास</small></button>
-<button class="tile" onclick="openMode('board')"><span class="emoji">🎯</span><b>बोर्ड परीक्षा तैयारी</b><small>महत्वपूर्ण प्रश्न एवं उत्तर</small></button>
-<button class="tile" onclick="showProgress()"><span class="emoji">📊</span><b>मेरी प्रगति</b><small>रिकॉर्ड और अभ्यास इतिहास</small></button>
-</div><div class="navrow"><button class="secondary" onclick="showProgress()">📊 प्रगति रिपोर्ट</button><button class="secondary" onclick="practiceWrong()">🔁 पिछला अभ्यास दोहराएं</button></div></section>
-<section id="study" class="card hidden"><div class="sectiontitle" id="modeTitle">AI शिक्षक</div><div class="formgrid"><div><label>कक्षा</label><select id="grade"></select></div><div><label>विषय</label><select id="subject"><option>गणित</option><option>विज्ञान</option><option>हिंदी</option><option>अंग्रेज़ी</option><option>सामाजिक विज्ञान</option><option>भौतिक विज्ञान</option><option>रसायन विज्ञान</option><option>जीव विज्ञान</option><option>सामान्य ज्ञान</option></select></div><div><label>उत्तर की भाषा</label><select id="language"><option>हिंदी</option><option>English</option><option>Hinglish</option></select></div></div><label id="promptLabel" style="margin-top:12px">अपना सवाल लिखें</label><textarea id="prompt" placeholder="यहां सवाल या विषय लिखें..."></textarea><div class="actions"><button class="primary" id="submitBtn" onclick="submitStudy()">✨ AI से जवाब पाएं</button><button class="secondary" onclick="showHome()">वापस</button></div><div id="output" class="card hidden answer"></div></section>
-<section id="quizBox" class="card hidden"><div class="sectiontitle">📝 इंटरैक्टिव टेस्ट</div><div class="quiz-progress"><b id="quizProgressText">0 / 0 प्रश्न हल</b><div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill"></div></div></div><div id="quizQuestions"></div><div class="actions"><button class="primary" id="quizSubmit" onclick="checkQuiz()">✅ उत्तर जमा करें</button><button class="secondary" onclick="showHome()">होम</button></div><div id="quizResult" class="card hidden"></div></section>
-<section id="progress" class="card hidden"><div class="sectiontitle">📈 आपकी प्रगति</div><div id="progressList"></div><div class="actions"><button class="secondary" onclick="showHome()">होम पर जाएं</button><button class="secondary" onclick="clearRecords()">रिकॉर्ड मिटाएं</button></div></section>
-<div class="footer">AI Smart Study • सीखना आसान, अभ्यास नियमित</div></main>
-<script>
-const API_URL='https://rhahfromeeouetxlvmom.supabase.co/functions/v1/smart-service';
-const STORE='aiSmartStudyAdvancedRecordsV1';let currentMode='question';let timer=null;let activeQuiz=[];let activeQuizTopic='';
-const modes={question:{title:'🤖 AI शिक्षक से पूछें',label:'अपना सवाल लिखें',placeholder:'सवाल लिखें… उदाहरण: ओम का नियम समझाइए और उदाहरण दीजिए',task:'question'},chapter:{title:'📖 अध्याय समझें',label:'अध्याय का नाम',placeholder:'जैसे: विद्युत, प्रकाश, त्रिभुज…',task:'chapter'},mcq:{title:'📝 MCQ अभ्यास',label:'अध्याय / टॉपिक (वैकल्पिक)',placeholder:'जैसे: विद्युत (खाली छोड़ें तो पूरे विषय से)',task:'mcq'},daily:{title:'⏱️ डेली टेस्ट',label:'डेली टेस्ट',placeholder:'आज के 5 प्रश्न पूरे विषय से होंगे',task:'daily'},board:{title:'🎯 बोर्ड परीक्षा तैयारी',label:'बोर्ड परीक्षा की तैयारी',placeholder:'पूरे पाठ्यक्रम के महत्वपूर्ण प्रश्न, उत्तर और तैयारी योजना',task:'board'}};
-function getRecords(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}function saveRecords(a){localStorage.setItem(STORE,JSON.stringify(a));refreshStats()}
-function refreshStats(){let r=getRecords();document.getElementById('testsCount').textContent=r.length;document.getElementById('qCount').textContent=r.reduce((s,x)=>s+(x.questions||1),0);let scores=r.filter(x=>typeof x.score==='number');document.getElementById('avgScore').textContent=scores.length?Math.round(scores.reduce((s,x)=>s+x.score,0)/scores.length)+'%':'—'}
-function showHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('study').classList.add('hidden');document.getElementById('progress').classList.add('hidden');document.getElementById('quizBox').classList.add('hidden')}
-function openMode(m){currentMode=m;let d=modes[m];document.getElementById('home').classList.add('hidden');document.getElementById('progress').classList.add('hidden');document.getElementById('quizBox').classList.add('hidden');document.getElementById('study').classList.remove('hidden');document.getElementById('modeTitle').textContent=d.title;document.getElementById('promptLabel').textContent=d.label;document.getElementById('prompt').placeholder=d.placeholder;document.getElementById('prompt').value='';document.getElementById('output').classList.add('hidden');let promptField=document.getElementById('prompt');promptField.style.display=(m==='daily'||m==='board')?'none':'block';document.getElementById('promptLabel').style.display=(m==='daily'||m==='board')?'none':'block';if(m==='daily')document.getElementById('submitBtn').textContent='🧪 5 प्रश्नों का टेस्ट शुरू करें';else if(m==='mcq')document.getElementById('submitBtn').textContent='📝 MCQ बनाएं';else if(m==='board')document.getElementById('submitBtn').textContent='🎯 बोर्ड तैयारी शुरू करें';else document.getElementById('submitBtn').textContent='✨ AI से जवाब पाएं';}
-function showProgress(){document.getElementById('home').classList.add('hidden');document.getElementById('study').classList.add('hidden');document.getElementById('quizBox').classList.add('hidden');document.getElementById('progress').classList.remove('hidden');let r=getRecords().slice().reverse();let el=document.getElementById('progressList');if(!r.length){el.innerHTML='<p class="small">अभी कोई रिकॉर्ड नहीं। पढ़ाई या टेस्ट शुरू करें।</p>';return}el.innerHTML=r.map(x=>`<div class="record"><span class="tag">${esc(x.mode||'अभ्यास')}</span><span class="tag">कक्षा ${esc(x.grade||'')}</span><b>${esc(x.subject||'')}</b><div>${esc(x.topic||'')}</div><small>${esc(x.date||'')} • ${x.questions||1} प्रश्न</small></div>`).join('')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function parseQuiz(text){
-  const clean=text.replace(/```(?:json)?/gi,'').replace(/```/g,'').trim();
-  try{let j=JSON.parse(clean);let arr=Array.isArray(j)?j:(j.questions||j.mcqs||[]);if(arr.length){return arr.map((x,i)=>{let options=x.options||x.choices||x.opts||[];if(!Array.isArray(options))options=Object.entries(options).map(([key,val])=>({key,text:val}));options=options.map((o,k)=>typeof o==='string'?{key:String.fromCharCode(65+k),text:o}:{key:String(o.key||o.label||String.fromCharCode(65+k)).replace(/[.)]/g,'').toUpperCase(),text:String(o.text||o.value||o.option||'')});let ans=String(x.answer||x.correctAnswer||x.correct||'').toUpperCase().replace(/[^A-D1-4]/g,'');if(/[1-4]/.test(ans))ans=String.fromCharCode(64+Number(ans));return{q:String(x.question||x.q||x.prompt||''),opts:options,answer:ans,exp:String(x.explanation||x.exp||'')}}).filter(x=>x.q&&x.opts.length>=4&&x.answer);}}catch(e){}
-  const blocks=clean.split(/(?=(?:प्रश्न\s*)?\d+[.)、:])/i).map(x=>x.trim()).filter(Boolean);let parsed=[];
-  for(const b of blocks){let lines=b.split(/\n/).map(x=>x.trim().replace(/^\*+|\*+$/g,'')).filter(Boolean);let qline=lines.find(x=>/^(?:प्रश्न\s*)?\d+[.)、:]/i.test(x));if(!qline)continue;
-    let q=qline.replace(/^(?:प्रश्न\s*)?\d+[.)、: ]\s*/i,'');let opts=[];for(let line of lines){let m=line.match(/^([A-D]|[1-4])[.)、: ]\s*(.+)$/i);if(m)opts.push({key:/[1-4]/.test(m[1])?String.fromCharCode(64+Number(m[1])):m[1].toUpperCase(),text:m[2].replace(/^\*+|\*+$/g,'')});}
-    let am=b.match(/(?:सही उत्तर|उत्तर|answer|correct answer)\s*[:：-]?\s*([A-D]|[1-4])/i);let answer=am?am[1].toUpperCase():'';if(/[1-4]/.test(answer))answer=String.fromCharCode(64+Number(answer));let exp=(b.match(/(?:व्याख्या|समझाइए|explanation)\s*[:：-]?\s*(.+)/i)||[])[1]||'';
-    if(q&&opts.length>=4&&answer)parsed.push({q,opts,answer,exp});
-  }return parsed;
-}
-function renderQuiz(questions){activeQuiz=questions;document.getElementById('study').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');document.getElementById('quizResult').classList.add('hidden');document.getElementById('quizQuestions').innerHTML=questions.map((q,i)=>`<div class="quizq" data-q="${i}"><h4>${i+1}. ${esc(q.q)}</h4>${q.opts.map(o=>`<label class="quizopt"><input type="radio" name="q${i}" value="${esc(o.key)}"><span><b>${esc(o.key)}.</b> ${esc(o.text)}</span></label>`).join('')}</div>`).join('');document.getElementById('quizSubmit').disabled=false;document.getElementById('quizSubmit').style.display='';updateQuizProgress();document.querySelectorAll('#quizQuestions input[type=radio]').forEach(r=>r.addEventListener('change',updateQuizProgress));}
-function updateQuizProgress(){let answered=0;activeQuiz.forEach((q,i)=>{if(document.querySelector(`input[name="q${i}"]:checked`))answered++;});let text=document.getElementById('quizProgressText');if(text)text.textContent=`${answered} / ${activeQuiz.length} प्रश्न हल`;let fill=document.getElementById('quizProgressFill');if(fill)fill.style.width=(activeQuiz.length?answered/activeQuiz.length*100:0)+'%';}
-function retryQuiz(){openMode(currentMode);if(currentMode==='mcq')document.getElementById('prompt').value=activeQuizTopic;submitStudy();}
-function checkQuiz(){if(!activeQuiz.length)return;let correct=0,answered=0;activeQuiz.forEach((q,i)=>{let chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen)answered++;if(chosen&&q.answer&&chosen.value===q.answer)correct++;let box=document.querySelector(`[data-q="${i}"]`);box.querySelectorAll('.quizopt').forEach(label=>{let input=label.querySelector('input');input.disabled=true;if(input.value===q.answer)label.classList.add('correct-option');if(chosen&&input.value===chosen.value&&chosen.value!==q.answer)label.classList.add('wrong-option');});let feedback=box.querySelector('.quizfeedback');if(!feedback){feedback=document.createElement('div');feedback.className='quizfeedback';box.appendChild(feedback)}feedback.innerHTML=q.answer?`<b class="${chosen&&chosen.value===q.answer?'success':'error'}">${chosen&&chosen.value===q.answer?'✅ सही उत्तर!':'❌ सही उत्तर: '+esc(q.answer)}</b>${q.exp?'<div style="margin-top:5px">💡 '+esc(q.exp)+'</div>':''}`:'<span class="small">इस प्रश्न की answer key AI उत्तर में नहीं मिली।</span>';});let pct=activeQuiz.length?Math.round(correct/activeQuiz.length*100):0;let result=document.getElementById('quizResult');result.classList.remove('hidden');result.innerHTML=`<h3>🎉 आपका परिणाम</h3><p><b>${correct} / ${activeQuiz.length}</b> सही (${pct}%)</p><p>उत्तर दिए: ${answered}/${activeQuiz.length}</p><p>${pct>=80?'बहुत बढ़िया!':pct>=50?'अच्छा प्रयास, फिर अभ्यास करें।':'चिंता न करें—गलत उत्तरों को पढ़ें और दोबारा अभ्यास करें।'}</p><button class="primary" onclick="retryQuiz()">🔄 दोबारा टेस्ट दें</button><button class="secondary" onclick="showHome()" style="margin-left:8px">🏠 होम</button>`;document.getElementById('quizSubmit').disabled=true;document.getElementById('quizSubmit').style.display='none';let records=getRecords();records.push({mode:'इंटरैक्टिव '+(currentMode==='daily'?'डेली टेस्ट':'MCQ'),grade:grade.value,subject:document.getElementById('subject').value,topic:activeQuizTopic||'अभ्यास',questions:activeQuiz.length,score:pct,date:new Date().toLocaleString('hi-IN'),correct,answered});saveRecords(records);refreshStats();}
-async function submitStudy(){let d=modes[currentMode],p=document.getElementById('prompt').value.trim();if((currentMode==='question'||currentMode==='chapter')&&!p){alert(currentMode==='question'?'अपना सवाल लिखें।':'अध्याय का नाम लिखें।');return}let out=document.getElementById('output'),btn=document.getElementById('submitBtn');out.classList.remove('hidden');out.innerHTML='<p class="loading">⏳ AI जवाब तैयार कर रहा है…</p>';btn.disabled=true;let gradeValue=document.getElementById('grade').value,subjectValue=document.getElementById('subject').value,languageValue=document.getElementById('language').value;let topic=currentMode==='mcq'?(p||'पूरे विषय के मुख्य अध्याय'):currentMode==='daily'?'पूरे विषय के पाठ्यक्रम':currentMode==='board'?'पूरे पाठ्यक्रम की बोर्ड परीक्षा तैयारी':p;let payload={task:d.task,mode:currentMode,grade:gradeValue,subject:subjectValue,language:languageValue,question:p,chapter:topic,topic:topic,numberOfQuestions:currentMode==='daily'?5:10};if(currentMode==='mcq'||currentMode==='daily'){activeQuizTopic=topic;let count=currentMode==='daily'?5:10;payload.question='कक्षा '+gradeValue+', विषय '+subjectValue+', टॉपिक: '+topic+'. केवल '+count+' MCQ बनाएं। '+(currentMode==='daily'?'पूरे विषय के सिलेबस से संतुलित दैनिक टेस्ट बनाएं। ':'टॉपिक अनुसार प्रश्न बनाएं। ')+'अध्याय की व्याख्या या नोट्स न दें। हर प्रश्न में ठीक 4 विकल्प A, B, C, D और एक सही उत्तर व छोटी व्याख्या हो। आउटपुट केवल JSON में दें, शीर्ष स्तर questions array हो, प्रत्येक item में question, options (A/B/C/D key-value object), answer (A/B/C/D), explanation fields हों। भाषा '+languageValue+' रखें।';payload.chapter=topic;payload.topic=topic;payload.quizFormat='json';payload.requireAnswerKey=true;}else if(currentMode==='board'){payload.question='कक्षा '+gradeValue+' '+subjectValue+' के पूरे पाठ्यक्रम की बोर्ड परीक्षा तैयारी कराएं। बिना अध्याय चुनवाए: syllabus overview, सबसे महत्वपूर्ण प्रश्न-उत्तर, short/long answers, तैयारी की रणनीति, revision schedule और परीक्षा में अंक बढ़ाने के सुझाव दें। भाषा '+languageValue+' रखें।';payload.chapter='पूरा पाठ्यक्रम';payload.topic='पूरा पाठ्यक्रम';}try{let resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data=await resp.json();if(!resp.ok)throw new Error(data.error||data.message||'सर्वर त्रुटि '+resp.status);if(currentMode==='mcq'||currentMode==='daily'){let quizData=data.quiz||data.questions||data.result?.quiz||data.result?.questions;let txt=typeof quizData==='string'?quizData:quizData?JSON.stringify({questions:quizData}):data.answer??data.result??data.text??data.output??data.content??'';if(typeof txt!=='string')txt=JSON.stringify(txt);let parsed=parseQuiz(txt);if(parsed.length){renderQuiz(parsed);out.innerHTML='<p class="success">टेस्ट तैयार! नीचे प्रश्नों के उत्तर चुनें।</p>'; }else{out.innerHTML='<p class="error">AI ने प्रश्न-पत्र का सही प्रारूप नहीं भेजा। कृपया फिर से टेस्ट बनाएं। JSON कोड विद्यार्थियों को नहीं दिखाया गया।</p>';document.getElementById('study').classList.remove('hidden');}}else{let answer=data.answer??data.result??data.text??data.output??data.content??data;let txt=typeof answer==='string'?answer:JSON.stringify(answer,null,2);out.innerHTML=esc(txt).replace(/\n/g,'<br>');let rec=getRecords();rec.push({mode:d.title,grade:gradeValue,subject:subjectValue,topic:topic,questions:1,date:new Date().toLocaleString('hi-IN')});saveRecords(rec)}}catch(e){out.innerHTML='<p class="error">जवाब प्राप्त नहीं हुआ: '+esc(e.message)+'<br><small>कृपया इंटरनेट और Supabase smart-service Edge Function जांचें।</small></p>'}finally{btn.disabled=false}}
+<div class="topbar"><div class="container"><div class="brand"><div class="brand-logo">🎓</div><div><div class="brand-name"><span>AI</span> Smart Study</div><div class="brand-tag">LEARN • PRACTICE • GROW</div></div></div></div></div>
+<div class="container">
+<section class="hero" id="home"><div class="hero-kicker">आपका डिजिटल पढ़ाई साथी</div><h1>आपका <span>AI</span> पढ़ाई साथी</h1><p>सीखें • समझें • अभ्यास करें • अपनी प्रगति देखें — सब एक ही जगह।</p><div class="hero-chips"><span class="chip">🎓 कक्षा 1–12</span><span class="chip">🤖 AI शिक्षक</span><span class="chip">📝 MCQ अभ्यास</span><span class="chip">📈 प्रगति ट्रैकिंग</span></div></section>
+<div class="stats"><div class="stat"><div class="stat-icon">📚</div><strong>12</strong><small>कक्षाएँ</small></div><div class="stat"><div class="stat-icon">📝</div><strong id="heroTests">0</strong><small>कुल टेस्ट</small></div><div class="stat"><div class="stat-icon">🏆</div><strong id="heroScore">0%</strong><small>औसत स्कोर</small></div></div>
+<h2 class="section-heading">पढ़ाई शुरू करें</h2>
+<div class="features">
+<button class="feature" onclick="openStudy('question')"><span class="arrow">›</span><div class="emoji">🤖</div><strong>AI शिक्षक से पूछें</strong><p>किसी भी सवाल का आसान हल</p></button>
+<button class="feature" onclick="openStudy('chapter')"><span class="arrow">›</span><div class="emoji">📖</div><strong>अध्याय समझें</strong><p>सरल भाषा में पूरा टॉपिक</p></button>
+<button class="feature" onclick="openStudy('mcq')"><span class="arrow">›</span><div class="emoji">📝</div><strong>MCQ अभ्यास</strong><p>प्रश्न और उत्तर के साथ अभ्यास</p></button>
+<button class="feature" onclick="openStudy('board')"><span class="arrow">›</span><div class="emoji">⏱️</div><strong>बोर्ड तैयारी</strong><p>महत्वपूर्ण परीक्षा प्रश्न</p></button>
+<button class="feature" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span class="arrow">›</span><div class="emoji">🎯</div><strong>मेरी प्रगति</strong><p>स्कोर और कमजोर अध्याय देखें</p></button>
+<button class="feature" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span class="arrow">›</span><div class="emoji">📊</div><strong>स्टडी रिपोर्ट</strong><p>AI से पढ़ाई सुधारने की सलाह</p></button>
+</div>
+<h2 class="section-heading" id="study">AI शिक्षक के साथ पढ़ें</h2>
+<div class="card">
+<h2>📚 AI शिक्षक से सीखें</h2>
+<div class="mode">
+<button id="questionMode" class="active" onclick="setMode('question')">✨ सवाल पूछें</button>
+<button id="chapterMode" class="secondary" onclick="setMode('chapter')">📖 अध्याय समझें</button>
+<button id="mcqMode" class="secondary" onclick="setMode('mcq')">🎯 MCQ अभ्यास</button>
+<button id="boardMode" class="secondary" onclick="setMode('board')">📝 बोर्ड प्रश्न</button>
+</div>
+<label>अपनी कक्षा चुनें</label>
+<select id="className">
+<option value="1">कक्षा 1</option><option value="2">कक्षा 2</option><option value="3">कक्षा 3</option><option value="4">कक्षा 4</option><option value="5">कक्षा 5</option><option value="6">कक्षा 6</option><option value="7">कक्षा 7</option><option value="8">कक्षा 8</option><option value="9">कक्षा 9</option><option value="10" selected>कक्षा 10</option><option value="11">कक्षा 11</option><option value="12">कक्षा 12</option>
+</select>
+<label>विषय चुनें</label>
+<select id="subject">
+<option value="Maths">गणित (Maths)</option><option value="Science">विज्ञान (Science)</option><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Social Science">सामाजिक विज्ञान</option><option value="Physics">भौतिक विज्ञान</option><option value="Chemistry">रसायन विज्ञान</option><option value="Biology">जीव विज्ञान</option><option value="General">अन्य विषय</option>
+</select>
+<label>उत्तर की भाषा</label>
+<select id="language"><option value="Hindi">Hindi</option><option value="English">English</option></select>
+<div id="questionBox">
+<label id="inputLabel">अपना सवाल लिखें</label>
+<textarea id="question" placeholder="जैसे: 10 + 25 का उत्तर क्या है?"></textarea>
+</div>
+<div id="modeInfo" class="progress-note">AI शिक्षक आपके सवाल का उत्तर देंगे।</div>
+<button class="primary" id="askBtn" onclick="getAnswer()">✨ AI से उत्तर प्राप्त करें</button>
+</div>
 
-function practiceWrong(){let r=getRecords();if(!r.length){alert('पहले कुछ सवाल या टेस्ट करें।');return}let last=r[r.length-1];openMode('mcq');document.getElementById('prompt').value=last.topic||last.subject||''}
-function clearRecords(){if(confirm('क्या सभी इस वेबसाइट के स्थानीय अभ्यास रिकॉर्ड मिटाएं?')){localStorage.removeItem(STORE);refreshStats();showProgress()}}
-let grade=document.getElementById('grade');for(let i=1;i<=12;i++){let o=document.createElement('option');o.value=i;o.textContent='कक्षा '+i;if(i===10)o.selected=true;grade.appendChild(o)}refreshStats();
-</script></body></html>
+<div class="card" id="progress">
+<h2>📊 विद्यार्थी की प्रगति रिपोर्ट</h2>
+<p class="progress-note">आपके MCQ टेस्ट का रिकॉर्ड इसी ब्राउज़र में सेव होगा।</p>
+<div class="progress-grid">
+<div class="progress-item"><div class="progress-label">कुल टेस्ट</div><div class="progress-number" id="totalTests">0</div></div>
+<div class="progress-item"><div class="progress-label">कुल प्रश्न</div><div class="progress-number" id="totalQuestions">0</div></div>
+<div class="progress-item"><div class="progress-label">सही उत्तर</div><div class="progress-number" id="totalCorrect">0</div></div>
+<div class="progress-item"><div class="progress-label">गलत उत्तर</div><div class="progress-number" id="totalWrong">0</div></div>
+<div class="progress-item"><div class="progress-label">छोड़े गए प्रश्न</div><div class="progress-number" id="totalUnanswered">0</div></div>
+<div class="progress-item"><div class="progress-label">औसत प्रतिशत</div><div class="progress-number" id="averageScore">0%</div></div>
+</div>
+<h3>📚 विषय के अनुसार प्रदर्शन</h3>
+<div id="subjectProgress" class="progress-note">अभी कोई टेस्ट रिकॉर्ड नहीं है।</div>
+<h3>📖 अध्याय के अनुसार स्कोर</h3>
+<div id="chapterProgress" class="progress-note">अभी कोई अध्याय रिकॉर्ड नहीं है।</div>
+<h3>⚠️ कमजोर अध्याय</h3>
+<div id="weakChapters" class="progress-note">अभी जानकारी उपलब्ध नहीं है।</div>
+<h3>🏆 आपकी उपलब्धियाँ</h3>
+<div id="achievements" class="progress-note">टेस्ट देकर उपलब्धियाँ हासिल करें।</div>
+<h3>🤖 AI की पढ़ाई सुधारने की सलाह</h3>
+<p class="progress-note">AI आपकी टेस्ट रिपोर्ट देखकर अभ्यास के लिए सुझाव देगा।</p>
+<button class="primary" id="adviceBtn" onclick="getStudyAdvice()">✨ मेरी AI स्टडी रिपोर्ट बनाएँ</button>
+<div id="adviceResult" class="answer-text" style="margin-top:12px"></div>
+<h3>🕒 हाल के टेस्ट</h3>
+<div id="testHistory" class="progress-note">अभी कोई टेस्ट रिकॉर्ड नहीं है।</div>
+<button class="secondary" onclick="clearProgress()">🗑️ प्रगति रिपोर्ट मिटाएँ</button>
+</div>
+
+<div class="card" id="answerCard">
+<h2>📘 आपका AI उत्तर</h2><div id="status"></div><div id="result"></div>
+</div>
+<div class="card">
+<h3>📘 Step-by-Step समाधान</h3><p>कठिन सवाल आसान भाषा में।</p>
+<h3>🌐 Hindi और English</h3><p>अपनी पसंद की भाषा में पढ़ें।</p>
+<h3>🎓 कक्षा 1–12</h3><p>स्कूल के विद्यार्थियों के लिए।</p>
+</div>
+<footer><span class="footer-brand">AI Smart Study</span> • बेहतर शिक्षा, उज्ज्वल भविष्य</footer>
+</div>
+
+<script>
+const API_URL = "https://rhahfromeeouetxlvmom.supabase.co/functions/v1/smart-service";
+let currentMode="question",currentQuiz=[],currentQuizMeta={},retryQuestions=[],selectedAnswers={},quizSubmitted=false;
+
+function openStudy(mode){setMode(mode);document.getElementById("study").scrollIntoView({behavior:"smooth"});setTimeout(()=>document.getElementById("question").focus({preventScroll:true}),350);}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function setMode(mode){
+ currentMode=mode;
+ ["question","chapter","mcq","board"].forEach(item=>{
+  document.getElementById(item+"Mode").className=item===mode?"active":"secondary";
+ });
+ const label=document.getElementById("inputLabel"),input=document.getElementById("question"),info=document.getElementById("modeInfo");
+ if(mode==="chapter"){label.textContent="अध्याय का नाम लिखें";input.placeholder="जैसे: प्रकाश - परावर्तन तथा अपवर्तन";info.textContent="AI शिक्षक आपको पूरा अध्याय आसान भाषा में समझाएँगे।";}
+ else if(mode==="mcq"){label.textContent="किस अध्याय से MCQ चाहिए?";input.placeholder="जैसे: प्रकाश - परावर्तन तथा अपवर्तन";info.textContent="AI शिक्षक आपके लिए 5 MCQ प्रश्न बनाएँगे।";}
+ else if(mode==="board"){label.textContent="अध्याय या विषय का नाम लिखें";input.placeholder="जैसे: रासायनिक अभिक्रियाएँ";info.textContent="महत्वपूर्ण परीक्षा और बोर्ड प्रश्न प्राप्त करें।";}
+ else{label.textContent="अपना सवाल लिखें";input.placeholder="जैसे: 10 + 25 का उत्तर क्या है?";info.textContent="AI शिक्षक आपके सवाल का उत्तर देंगे।";}
+}
+function showMessage(message,isError){
+ document.getElementById("answerCard").style.display="block";
+ document.getElementById("status").textContent="";
+ document.getElementById("result").innerHTML='<p class="'+(isError?"error":"")+'">'+escapeHTML(message)+'</p>';
+}
+async function callAI(question,className,subject,language){
+ const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({className,subject,language,question})});
+ const data=await response.json();
+ if(!response.ok||!data.success)throw new Error(data.error||"उत्तर प्राप्त नहीं हुआ।");
+ return data;
+}
+async function getAnswer(){
+ const className=document.getElementById("className").value,subject=document.getElementById("subject").value,language=document.getElementById("language").value,question=document.getElementById("question").value.trim();
+ if(!question){showMessage("कृपया अपना सवाल या अध्याय का नाम लिखें।",true);return;}
+ let prompt=question;
+ if(currentMode==="mcq")prompt="ठीक 5 MCQ बनाइए। हर प्रश्न में चार विकल्प A, B, C, D, सही उत्तर और व्याख्या दें। विषय: "+question;
+ else if(currentMode==="chapter")prompt="अध्याय को शिक्षक की तरह समझाइए। विषय: "+question;
+ else if(currentMode==="board")prompt="5 महत्वपूर्ण परीक्षा/बोर्ड प्रश्न और उनके उत्तर दीजिए। विषय: "+question;
+ const button=document.getElementById("askBtn");button.disabled=true;button.textContent="कृपया प्रतीक्षा करें...";
+ document.getElementById("answerCard").style.display="block";document.getElementById("status").textContent="✨ AI शिक्षक आपका उत्तर तैयार कर रहे हैं...";document.getElementById("result").innerHTML="";
+ try{
+  const data=await callAI(prompt,className,subject,language);
+  document.getElementById("status").textContent="";
+  if(currentMode==="mcq"){
+   if(!Array.isArray(data.quiz)||data.quiz.length!==5)throw new Error("MCQ सही प्रारूप में नहीं मिले। दोबारा प्रयास करें।");
+   currentQuiz=data.quiz;currentQuizMeta={className,subject,chapter:question};retryQuestions=[];showQuiz(currentQuiz);
+  }else document.getElementById("result").innerHTML='<div class="answer-text">'+escapeHTML(data.answer||"उत्तर उपलब्ध नहीं है।")+'</div>';
+ }catch(error){showMessage("समस्या: "+error.message,true);}
+ finally{button.disabled=false;button.textContent="✨ AI से उत्तर प्राप्त करें";}
+}
+function showQuiz(questions){
+ quizSubmitted=false;selectedAnswers={};document.getElementById("answerCard").style.display="block";document.getElementById("status").textContent="";
+ let html="<h3>🎯 MCQ अभ्यास</h3><p>सभी प्रश्नों के उत्तर चुनें और टेस्ट जमा करें।</p>";
+ questions.forEach((q,index)=>{
+  html+='<div class="quiz-question" id="question'+index+'"><h4>'+(index+1)+'. '+escapeHTML(q.question)+'</h4>';
+  ["A","B","C","D"].forEach(letter=>{html+='<label class="quiz-option"><input type="radio" name="answer'+index+'" value="'+letter+'" onchange="selectAnswer('+index+',\''+letter+'\')"><span>'+letter+'. '+escapeHTML(q.options?q.options[letter]:"")+'</span></label>';});
+  html+='<div class="explanation" id="explanation'+index+'"></div></div>';
+ });
+ html+='<button class="primary" id="submitQuizBtn" onclick="submitQuiz()">टेस्ट जमा करें</button>';
+ document.getElementById("result").innerHTML=html;
+}
+function selectAnswer(index,answer){if(!quizSubmitted)selectedAnswers[index]=answer;}
+function getProgress(){
+ try{const data=JSON.parse(localStorage.getItem("aiSmartStudyProgressV1")||"[]");return Array.isArray(data)?data:[];}catch(e){return [];}
+}
+function saveProgress(record){
+ try{const history=getProgress();history.push(record);localStorage.setItem("aiSmartStudyProgressV1",JSON.stringify(history));renderProgress();}
+ catch(e){showMessage("परिणाम दिखाया गया है, लेकिन ब्राउज़र में रिकॉर्ड सेव नहीं हो पाया।",true);}
+}
+function renderProgress(){
+ const history=getProgress(),totalTests=history.length;
+ const totalQuestions=history.reduce((s,x)=>s+Number(x.total||0),0),totalCorrect=history.reduce((s,x)=>s+Number(x.correct||0),0),totalWrong=history.reduce((s,x)=>s+Number(x.wrong||0),0),totalUnanswered=history.reduce((s,x)=>s+Number(x.unanswered||0),0);
+ const average=totalQuestions?Math.round(totalCorrect/totalQuestions*100):0;
+ document.getElementById("heroTests").textContent=totalTests;document.getElementById("heroScore").textContent=average+"%";document.getElementById("totalTests").textContent=totalTests;document.getElementById("totalQuestions").textContent=totalQuestions;document.getElementById("totalCorrect").textContent=totalCorrect;document.getElementById("totalWrong").textContent=totalWrong;document.getElementById("totalUnanswered").textContent=totalUnanswered;document.getElementById("averageScore").textContent=average+"%";
+ const subjects={},chapters={};
+ history.forEach(item=>{
+  const sn=item.subject||"अन्य";if(!subjects[sn])subjects[sn]={tests:0,correct:0,total:0};
+  subjects[sn].tests++;subjects[sn].correct+=Number(item.correct||0);subjects[sn].total+=Number(item.total||0);
+  const cn=item.chapter||"अध्याय का नाम नहीं";const key=sn+"|||"+cn;
+  if(!chapters[key])chapters[key]={subject:sn,chapter:cn,tests:0,correct:0,total:0};
+  chapters[key].tests++;chapters[key].correct+=Number(item.correct||0);chapters[key].total+=Number(item.total||0);
+ });
+ const subjectBox=document.getElementById("subjectProgress");
+ subjectBox.innerHTML=Object.keys(subjects).length?Object.keys(subjects).map(name=>{
+  const x=subjects[name],p=x.total?Math.round(x.correct/x.total*100):0;
+  return '<div class="history-item"><strong>'+escapeHTML(name)+'</strong><p>टेस्ट: '+x.tests+' | सही: '+x.correct+' | प्रदर्शन: '+p+'%</p><div class="report-bar"><div class="report-fill" style="width:'+p+'%"></div></div></div>';
+ }).join(""):"अभी कोई टेस्ट रिकॉर्ड नहीं है।";
+ const chapterList=Object.values(chapters).sort((a,b)=>(a.correct/Math.max(a.total,1))-(b.correct/Math.max(b.total,1)));
+ document.getElementById("chapterProgress").innerHTML=chapterList.length?chapterList.map(x=>{
+  const p=Math.round(x.correct/Math.max(x.total,1)*100);
+  return '<div class="history-item"><strong>'+escapeHTML(x.chapter)+'</strong><p>'+escapeHTML(x.subject)+' | टेस्ट: '+x.tests+' | स्कोर: '+p+'%</p><div class="report-bar"><div class="report-fill" style="width:'+p+'%"></div></div></div>';
+ }).join(""):"अभी कोई अध्याय रिकॉर्ड नहीं है।";
+ const weak=chapterList.filter(x=>x.total>=3&&x.correct/x.total<0.6);
+ document.getElementById("weakChapters").innerHTML=weak.length?weak.map(x=>'<div class="history-item weak"><strong>⚠️ '+escapeHTML(x.chapter)+'</strong><p>'+escapeHTML(x.subject)+' में '+Math.round(x.correct/x.total*100)+'% स्कोर। इस अध्याय का दोबारा अभ्यास करें।</p></div>').join(""):"अभी कोई कमजोर अध्याय नहीं मिला। कम से कम 3 प्रश्नों वाले अध्याय का स्कोर 60% से कम होने पर यहाँ दिखेगा।";
+ const badges=[];
+ if(totalTests>=1)badges.push("🌱 पहली परीक्षा");
+ if(totalTests>=5)badges.push("📚 5 टेस्ट पूरे");
+ if(totalTests>=10)badges.push("🔥 10 टेस्ट पूरे");
+ if(totalCorrect>=25)badges.push("⭐ 25 सही उत्तर");
+ if(totalCorrect>=50)badges.push("🏅 50 सही उत्तर");
+ if(average>=80&&totalTests>=3)badges.push("🏆 80% से अधिक औसत");
+ if(totalTests>=1&&history[history.length-1].percentage===100)badges.push("💯 परफेक्ट टेस्ट");
+ document.getElementById("achievements").innerHTML=badges.length?badges.map(x=>'<span class="achievement">'+x+'</span>').join(""):"अभी कोई उपलब्धि नहीं। पहला MCQ टेस्ट देकर शुरुआत करें।";
+ const historyBox=document.getElementById("testHistory");
+ historyBox.innerHTML=history.length?history.slice(-5).reverse().map(x=>'<div class="history-item"><strong>'+escapeHTML(x.subject||"विषय")+' — '+escapeHTML(x.chapter||"अध्याय")+'</strong><p>कक्षा '+escapeHTML(x.className)+' | स्कोर: '+Number(x.percentage||0)+'%</p><p>सही: '+Number(x.correct||0)+' | गलत: '+Number(x.wrong||0)+' | छोड़े: '+Number(x.unanswered||0)+'</p><p>'+escapeHTML(x.date||"")+'</p></div>').join(""):"अभी कोई टेस्ट रिकॉर्ड नहीं है।";
+}
+async function getStudyAdvice(){
+ const history=getProgress();if(!history.length){document.getElementById("adviceResult").textContent="पहले कम से कम एक MCQ टेस्ट दें। उसके बाद AI आपकी रिपोर्ट देखकर सुझाव देगा।";return;}
+ const button=document.getElementById("adviceBtn"),output=document.getElementById("adviceResult");
+ button.disabled=true;button.textContent="AI रिपोर्ट बना रहा है...";output.textContent="कृपया प्रतीक्षा करें...";
+ const total=history.reduce((s,x)=>s+Number(x.total||0),0),correct=history.reduce((s,x)=>s+Number(x.correct||0),0);
+ const summary=history.map(x=>"विषय: "+x.subject+", अध्याय: "+x.chapter+", कुल प्रश्न: "+x.total+", सही: "+x.correct+", गलत: "+x.wrong+", स्कोर: "+x.percentage+"%").join("\n");
+ const prompt="आप एक अनुभवी और प्रोत्साहित करने वाले स्कूल शिक्षक हैं। नीचे विद्यार्थी की MCQ प्रगति रिपोर्ट है। कुल टेस्ट: "+history.length+". कुल प्रश्न: "+total+". सही उत्तर: "+correct+". समग्र स्कोर: "+Math.round(correct/Math.max(total,1)*100)+"%.\nटेस्ट का विवरण:\n"+summary+"\nविद्यार्थी को सरल हिंदी में रिपोर्ट दें: (1) उसकी अच्छी बातें (2) किन विषयों/अध्यायों पर अधिक मेहनत चाहिए (3) अगले 7 दिनों की छोटी पढ़ाई योजना (4) रोज कितने प्रश्न हल करे। केवल दिए गए रिकॉर्ड के आधार पर सलाह दें, कोई अंक या तथ्य न गढ़ें।";
+ try{
+  const data=await callAI(prompt,document.getElementById("className").value,document.getElementById("subject").value,document.getElementById("language").value);
+  output.textContent=data.answer||"AI सुझाव उपलब्ध नहीं हैं।";
+ }catch(e){output.textContent="AI रिपोर्ट नहीं बन पाई: "+e.message;}
+ finally{button.disabled=false;button.textContent="✨ मेरी AI स्टडी रिपोर्ट बनाएँ";}
+}
+function submitQuiz(){
+ if(quizSubmitted)return;quizSubmitted=true;let correct=0,wrong=0,unanswered=0;retryQuestions=[];
+ currentQuiz.forEach((q,index)=>{
+  const selected=selectedAnswers[index],right=String(q.correctAnswer||"").toUpperCase(),box=document.getElementById("question"+index),ex=document.getElementById("explanation"+index);
+  if(!selected){unanswered++;retryQuestions.push(q);box.classList.add("wrong");}
+  else if(selected===right){correct++;box.classList.add("correct");}
+  else{wrong++;retryQuestions.push(q);box.classList.add("wrong");}
+  ex.innerHTML='<p><strong>आपका उत्तर:</strong> '+escapeHTML(selected||"नहीं दिया")+'</p><p><strong>सही उत्तर:</strong> '+escapeHTML(right)+'</p><p><strong>व्याख्या:</strong> '+escapeHTML(q.explanation||"")+'</p>';
+ });
+ const total=currentQuiz.length,percentage=total?Math.round(correct/total*100):0;
+ saveProgress({className:currentQuizMeta.className,subject:currentQuizMeta.subject,chapter:currentQuizMeta.chapter,total,correct,wrong,unanswered,percentage,date:new Date().toLocaleDateString("hi-IN")});
+ let score='<div class="score"><h2>📊 आपका परिणाम</h2><p>कुल प्रश्न: '+total+'</p><p>सही उत्तर: '+correct+'</p><p>गलत उत्तर: '+wrong+'</p><p>छूटे प्रश्न: '+unanswered+'</p><h2>आपका स्कोर: '+percentage+'%</h2></div>';
+ score+=retryQuestions.length?'<button class="secondary" onclick="startRetryQuiz()">🔁 गलत और छूटे प्रश्न दोबारा करें ('+retryQuestions.length+')</button>':'<p>🎉 शानदार! आपने सभी प्रश्न सही किए।</p>';
+ document.getElementById("result").innerHTML+=score;const submit=document.getElementById("submitQuizBtn");if(submit)submit.remove();
+}
+function startRetryQuiz(){
+ if(!retryQuestions.length)return;currentQuiz=retryQuestions.slice();retryQuestions=[];showQuiz(currentQuiz);
+ document.getElementById("answerCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function clearProgress(){
+ if(!confirm("क्या आप अपनी पूरी प्रगति रिपोर्ट मिटाना चाहते हैं?"))return;
+ try{localStorage.removeItem("aiSmartStudyProgressV1");document.getElementById("adviceResult").textContent="";renderProgress();}
+ catch(e){alert("प्रगति रिपोर्ट मिटाई नहीं जा सकी।");}
+}
+document.addEventListener("DOMContentLoaded",()=>{renderProgress();});
+</script>
+<nav class="bottom-nav"><div class="nav-inner"><a class="nav-link active" href="#home"><b>⌂</b><span>होम</span></a><a class="nav-link" href="#study"><b>▤</b><span>पढ़ाई</span></a><a class="nav-link" href="#study" onclick="openStudy('mcq');return false"><b>✓</b><span>टेस्ट</span></a><a class="nav-link" href="#progress"><b>▥</b><span>रिपोर्ट</span></a></div></nav>
+</body>
+</html>
