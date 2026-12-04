@@ -16,21 +16,71 @@ label{display:block;margin:14px 0 7px;font-weight:700;font-size:13px;color:#dfe4
 .bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(9,12,18,.96);border-top:1px solid #303746;backdrop-filter:blur(18px);display:flex;justify-content:center}.nav-inner{width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav-link{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;color:#aeb7c5;text-decoration:none;font-size:10px;border-radius:12px}.nav-link b{font-size:19px}.nav-link.active{color:var(--orange2);background:#ff8a1f16}
 @media(min-width:600px){.container{padding:0 22px}.hero{padding:32px}.feature{min-height:145px}.progress-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:360px){.container{padding:0 12px}.hero{padding:20px 15px}.feature{padding:13px 11px;min-height:122px}.feature strong{font-size:13px}.stats{gap:6px}.stat strong{font-size:21px}}
 </style>
+<style>
+:root{--bg:#030405;--panel:#10131b;--panel2:#171b25;--line:#343944;--orange:#ff8618;--orange2:#ffb21c;--muted:#aab0bb}
+body{background:#030405;color:#f7f7f8;padding-bottom:108px}
+.container{max-width:760px;padding-left:18px;padding-right:18px}
+.topbar{background:linear-gradient(180deg,#050505,#090909);border:0;padding:15px 0 18px;box-shadow:0 8px 28px #ff8a1f18}
+.brand{gap:12px;min-height:64px}
+.menu-btn{width:42px;height:44px;padding:0;margin:0;background:none;border:0;color:white;font-size:32px;box-shadow:none}
+.brand-logo{flex:0 0 68px;width:68px;height:68px;border-radius:50%;font-size:38px;background:radial-gradient(circle,#fff 48%,#d9e6ff 51%,#fff 66%);border:2px solid #ffad32;box-shadow:0 0 18px #ff9a24a0;color:#152b4a}
+.brand-name{font-size:clamp(18px,4.8vw,27px);white-space:nowrap}.brand-tag{font-size:12px;letter-spacing:.5px;color:#aeb3bd}
+.brand-copy{flex:1;min-width:0}.head-icon{position:relative;width:36px;height:42px;padding:0;margin:0;background:none;border:0;color:#eee;font-size:27px;box-shadow:none}.head-icon i{position:absolute;width:10px;height:10px;border-radius:50%;background:#f21d1d;right:0;top:2px}
+.hero{min-height:270px;margin:17px 0 16px;padding:28px 24px;border:2px solid #b9681c;border-radius:25px;background:radial-gradient(ellipse at 90% 60%,#73320c 0,transparent 42%),linear-gradient(110deg,#180b03,#08090d 63%,#1d0d04);box-shadow:0 0 25px #ff820d4d,inset 0 0 25px #ff8a1f15;display:flex;align-items:center}
+.hero:after{content:none}.hero-copy{position:relative;z-index:2;width:68%}.hero-kicker{display:none}.hero h1{font-size:clamp(27px,6vw,39px);margin:0 0 10px;white-space:nowrap}.hero h1 span{color:#ff8618}.hero p{font-size:clamp(12px,3vw,17px);line-height:1.5;color:#f1e7df;max-width:100%}
+.hero-cta{width:auto;margin-top:24px;padding:13px 24px;border-radius:30px;background:linear-gradient(100deg,#ff9a18,#f27608);color:#170b00;font-size:16px;font-weight:900;box-shadow:0 0 20px #ff86185c}
+.hero-mascot{position:absolute;right:0;bottom:0;width:39%;height:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.student{position:relative;z-index:2;font-size:clamp(88px,22vw,150px);line-height:1.15;filter:drop-shadow(0 0 16px #ff8b28);transform:translateY(7px)}
+.glow-ring{position:absolute;width:180px;height:180px;right:0;bottom:-35px;border-radius:50%;border:3px solid #ff9b2e;box-shadow:0 0 30px #ff8a1f,inset 0 0 30px #ff8a1f;background:#ff8a1f22}
+.idea{position:absolute;z-index:3;top:18px;left:0;color:#ffc31d;font-size:38px;transform:rotate(15deg)}
+.stats{gap:10px;margin:18px 0 29px}
+.stat{display:flex;align-items:center;justify-content:center;gap:9px;min-height:94px;padding:12px 6px;text-align:left;border:1px solid #555b66;border-radius:20px;background:linear-gradient(145deg,#1b202a,#080a0e);box-shadow:inset 0 1px #fff2,0 7px 18px #000}
+.stat-icon{font-size:31px;color:#ffb51a}.stat strong{font-size:27px;margin:0;color:#fff}.stat small{font-size:12px;color:#c2cad7}
+.section-heading{justify-content:center;font-size:27px;margin:28px 0 17px;gap:14px}
+.section-heading:before{width:5px;height:37px;order:-1}.section-heading:after{content:'';height:2px;flex:1;background:linear-gradient(90deg,#7c3708,#ff8c16,#7c3708)}
+.features{gap:13px;margin-bottom:17px}
+.feature{position:relative;min-height:158px;padding:17px 17px 14px 42px;border:1px solid #424752;border-radius:22px;background:linear-gradient(145deg,#20242d,#10131a 65%,#171a22);box-shadow:inset 0 1px #ffffff17,0 7px 17px #0009;text-align:left}
+.feature .emoji{font-size:43px;line-height:1.2;margin-bottom:7px}.feature strong{font-size:19px;line-height:1.3}.feature p{font-size:14px;color:#aeb4c0;margin-top:3px}.feature .arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);float:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:28px;color:#fff;background:linear-gradient(145deg,#ffbd47,#ed7400);border:2px solid #ffb34a;box-shadow:0 0 13px #ff8a1f}
+.quick-actions{display:flex;gap:12px;margin:16px 0 30px}.quick-actions button{width:auto;margin:0;padding:12px 16px;border-radius:20px;background:linear-gradient(145deg,#202635,#0d1018);border:1px solid #394252;color:#fff;font-size:15px;white-space:nowrap}
+.card{background:linear-gradient(145deg,#171b25,#0b0d12);border:1px solid #343a47;border-radius:22px}
+.bottom-nav{position:fixed;z-index:50;left:10px;right:10px;bottom:8px;max-width:740px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px 5px;border:1px solid #424752;border-radius:30px;background:rgba(13,16,23,.96);backdrop-filter:blur(16px);box-shadow:0 0 20px #000c,inset 0 1px #fff2}
+.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:0;padding:5px 2px;background:transparent;border:0;color:#c1c5ce;font-size:14px;box-shadow:none;min-height:67px}
+.bottom-nav button span{font-size:28px;line-height:1.2}.bottom-nav button.selected{background:linear-gradient(145deg,#ffb42b,#f16c00);border-radius:24px;color:#fff;box-shadow:0 0 17px #ff8a1f88;font-weight:800}
+footer{margin:26px 0 12px;text-align:center;color:#ffad39;font-size:14px;font-style:italic;font-weight:700}
+@media(max-width:420px){.container{padding-left:13px;padding-right:13px}.brand{gap:8px}.brand-logo{width:56px;height:56px;flex-basis:56px;font-size:32px}.brand-name{font-size:17px}.brand-tag{font-size:10px}.head-icon{font-size:22px;width:28px}.menu-btn{width:30px;font-size:27px}.hero{min-height:235px;padding:20px 16px}.hero-copy{width:70%}.hero h1{font-size:26px}.hero p{font-size:12px}.hero-cta{font-size:13px;padding:11px 16px;margin-top:18px}.student{font-size:100px}.stats{gap:7px}.stat{min-height:82px;gap:5px}.stat-icon{font-size:24px}.stat strong{font-size:23px}.stat small{font-size:10px}.feature{min-height:145px;padding:14px 12px 12px 27px}.feature .emoji{font-size:37px}.feature strong{font-size:16px}.feature p{font-size:12px}.feature .arrow{width:29px;height:29px;right:8px}.quick-actions button{font-size:12px;padding:10px 12px}}
+</style>
+
 </head>
 <body>
-<div class="topbar"><div class="container"><div class="brand"><div class="brand-logo">🎓</div><div><div class="brand-name"><span>AI</span> Smart Study</div><div class="brand-tag">LEARN • PRACTICE • GROW</div></div></div></div></div>
+<div class="topbar"><div class="container"><div class="brand">
+<button class="menu-btn" aria-label="Menu" onclick="document.getElementById('study').scrollIntoView({behavior:'smooth'})">☰</button>
+<div class="brand-logo">🎓</div>
+<div class="brand-copy"><div class="brand-name"><span>AI</span> Smart Study</div><div class="brand-tag">Learn • Practice • Grow</div></div>
+<button class="head-icon" aria-label="Notifications">♟<i></i></button><button class="head-icon" aria-label="Settings" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})">⚙</button>
+</div></div></div>
 <div class="container">
-<section class="hero" id="home"><div class="hero-kicker">आपका डिजिटल पढ़ाई साथी</div><h1>आपका <span>AI</span> पढ़ाई साथी</h1><p>सीखें • समझें • अभ्यास करें • अपनी प्रगति देखें — सब एक ही जगह।</p><div class="hero-chips"><span class="chip">🎓 कक्षा 1–12</span><span class="chip">🤖 AI शिक्षक</span><span class="chip">📝 MCQ अभ्यास</span><span class="chip">📈 प्रगति ट्रैकिंग</span></div></section>
-<div class="stats"><div class="stat"><div class="stat-icon">📚</div><strong>12</strong><small>कक्षाएँ</small></div><div class="stat"><div class="stat-icon">📝</div><strong id="heroTests">0</strong><small>कुल टेस्ट</small></div><div class="stat"><div class="stat-icon">🏆</div><strong id="heroScore">0%</strong><small>औसत स्कोर</small></div></div>
+<section class="hero" id="home">
+<div class="hero-copy"><div class="hero-kicker">आपका डिजिटल पढ़ाई साथी</div>
+<h1>आपका <span>AI</span> पढ़ाई साथी</h1>
+<p>सीखें • अभ्यास करें • अपने सपनों को करें साकार</p>
+<button class="hero-cta" onclick="document.getElementById('study').scrollIntoView({behavior:'smooth'})">▶ &nbsp; आज से शुरू करें</button></div>
+<div class="hero-mascot"><div class="idea">♧</div><div class="student">🧑🏻‍🎓</div><div class="glow-ring"></div></div>
+</section>
+<div class="stats">
+<div class="stat"><div class="stat-icon">📖</div><div><strong>12</strong><small>कुल विषय</small></div></div>
+<div class="stat"><div class="stat-icon">☑️</div><div><strong id="heroTests">0</strong><small>कुल टेस्ट</small></div></div>
+<div class="stat"><div class="stat-icon">🏆</div><div><strong id="heroScore">0%</strong><small>औसत स्कोर</small></div></div>
+</div>
 <h2 class="section-heading">पढ़ाई शुरू करें</h2>
 <div class="features">
-<button class="feature" onclick="openStudy('question')"><span class="arrow">›</span><div class="emoji">🤖</div><strong>AI शिक्षक से पूछें</strong><p>किसी भी सवाल का आसान हल</p></button>
-<button class="feature" onclick="openStudy('chapter')"><span class="arrow">›</span><div class="emoji">📖</div><strong>अध्याय समझें</strong><p>सरल भाषा में पूरा टॉपिक</p></button>
-<button class="feature" onclick="openStudy('mcq')"><span class="arrow">›</span><div class="emoji">📝</div><strong>MCQ अभ्यास</strong><p>प्रश्न और उत्तर के साथ अभ्यास</p></button>
-<button class="feature" onclick="openStudy('board')"><span class="arrow">›</span><div class="emoji">⏱️</div><strong>बोर्ड तैयारी</strong><p>महत्वपूर्ण परीक्षा प्रश्न</p></button>
-<button class="feature" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span class="arrow">›</span><div class="emoji">🎯</div><strong>मेरी प्रगति</strong><p>स्कोर और कमजोर अध्याय देखें</p></button>
-<button class="feature" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span class="arrow">›</span><div class="emoji">📊</div><strong>स्टडी रिपोर्ट</strong><p>AI से पढ़ाई सुधारने की सलाह</p></button>
+<button class="feature" onclick="openStudy('question')"><span class="arrow">›</span><div class="emoji">🎬</div><strong>AI विषय से पूछें</strong><p>तुरंत उत्तर पाएं</p></button>
+<button class="feature" onclick="openStudy('chapter')"><span class="arrow">›</span><div class="emoji">📖</div><strong>अध्याय सम्पूर्ण</strong><p>सभी चैप्टर एक जगह</p></button>
+<button class="feature" onclick="openStudy('mcq')"><span class="arrow">›</span><div class="emoji">📝</div><strong>MCQ अभ्यास</strong><p>ऑनलाइन टेस्ट दें</p></button>
+<button class="feature" onclick="openStudy('board')"><span class="arrow">›</span><div class="emoji">⏱️</div><strong>तेज़ी टेस्ट</strong><p>अपनी तैयारी जांचें</p></button>
+<button class="feature" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span class="arrow">›</span><div class="emoji">🎯</div><strong>बोर्ड परीक्षा तैयारी</strong><p>100% सफलता के लिए</p></button>
+<button class="feature" onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span class="arrow">›</span><div class="emoji">📊</div><strong>मेरी प्रगति</strong><p>अपनी प्रगति देखें</p></button>
 </div>
+<div class="quick-actions"><button onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})">▥ &nbsp; मेरी रिपोर्ट</button><button onclick="document.getElementById('study').scrollIntoView({behavior:'smooth'})">👑 &nbsp; प्रीमियम सदस्य बनें</button></div>
 <h2 class="section-heading" id="study">AI शिक्षक के साथ पढ़ें</h2>
 <div class="card">
 <h2>📚 AI शिक्षक से सीखें</h2>
@@ -94,7 +144,7 @@ label{display:block;margin:14px 0 7px;font-weight:700;font-size:13px;color:#dfe4
 <h3>🌐 Hindi और English</h3><p>अपनी पसंद की भाषा में पढ़ें।</p>
 <h3>🎓 कक्षा 1–12</h3><p>स्कूल के विद्यार्थियों के लिए।</p>
 </div>
-<footer><span class="footer-brand">AI Smart Study</span> • बेहतर शिक्षा, उज्ज्वल भविष्य</footer>
+<footer><span class="footer-brand">AI Smart Study</span> – बेहतर शिक्षा, उज्ज्वल भविष्य</footer>
 </div>
 
 <script>
@@ -241,6 +291,12 @@ function clearProgress(){
 }
 document.addEventListener("DOMContentLoaded",()=>{renderProgress();});
 </script>
-<nav class="bottom-nav"><div class="nav-inner"><a class="nav-link active" href="#home"><b>⌂</b><span>होम</span></a><a class="nav-link" href="#study"><b>▤</b><span>पढ़ाई</span></a><a class="nav-link" href="#study" onclick="openStudy('mcq');return false"><b>✓</b><span>टेस्ट</span></a><a class="nav-link" href="#progress"><b>▥</b><span>रिपोर्ट</span></a></div></nav>
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+<button class="selected" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})"><span>⌂</span>होम</button>
+<button onclick="document.getElementById('study').scrollIntoView({behavior:'smooth'})"><span>▤</span>विषय</button>
+<button onclick="openStudy('mcq')"><span>☑</span>टेस्ट</button>
+<button onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span>🏆</span>रिपोर्ट</button>
+<button onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})"><span>♟</span>प्रोफाइल</button>
+</nav>
 </body>
 </html>
