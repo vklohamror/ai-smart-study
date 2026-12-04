@@ -146,6 +146,30 @@ body{background:#050505;color:#f7f7fa;padding-bottom:104px}
  .bottom-nav-item small{font-size:12px}
 }
 
+
+/* ===== CHROME + MOBILE AUTH BUTTON VISIBILITY FIX ===== */
+#authCard{overflow:visible!important;min-height:0}
+#authCard:not(.is-logged-in) #registerBtn,
+#authCard:not(.is-logged-in) #loginBtn{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:54px;
+  margin:12px 0 0!important;
+  z-index:2;
+  transform:none!important;
+  clip:auto!important;
+}
+#authCard.is-logged-in #registerBtn,
+#authCard.is-logged-in #loginBtn{display:none!important}
+#authCard #authMessage{display:block;overflow-wrap:anywhere}
+@media(max-width:620px){
+  #authCard{padding-bottom:18px!important}
+  #authCard #registerBtn,#authCard #loginBtn{font-size:16px;line-height:1.35}
+}
+
 </style>
 </head>
 <body><div class="container">
@@ -231,7 +255,7 @@ function showHome(){clearStudyData();accountPanelOpened=false;hideMainPanels();d
 function openStudyMode(mode){if(!studentLoggedIn){showAccount();authNote("पढ़ाई शुरू करने के लिए पहले Login करें।");return;}hideMainPanels();document.getElementById("homeDashboard").style.display="none";document.getElementById("studyCard").style.display="block";isPracticeAttempt=false;setMode(mode);setBottomTab(mode==="question"||mode==="chapter"?"subjects":"tests");document.getElementById("studyCard").scrollIntoView({behavior:"smooth",block:"start"});}
 function showSubjectsPage(){if(!studentLoggedIn){showAccount();authNote("विषय पढ़ने के लिए पहले Login करें।");return;}openStudyMode("chapter");}
 function showTestsPage(){if(!studentLoggedIn){showAccount();authNote("टेस्ट देने के लिए पहले Login करें।");return;}openStudyMode("mcq");}
-function showAccount(){clearStudyData();accountPanelOpened=true;hideMainPanels();const a=document.getElementById("authCard");a.style.display="block";setBottomTab("profile");a.scrollIntoView({behavior:"smooth",block:"start"});}
+function showAccount(){clearStudyData();accountPanelOpened=true;hideMainPanels();const a=document.getElementById("authCard");a.classList.toggle("is-logged-in",!!studentLoggedIn);a.style.display="block";const r=document.getElementById("registerBtn"),l=document.getElementById("loginBtn");if(r)r.style.display=studentLoggedIn?"none":"block";if(l)l.style.display=studentLoggedIn?"none":"block";setBottomTab("profile");a.scrollIntoView({behavior:"smooth",block:"start"});}
 function showReportSection(id){if(!studentLoggedIn){showAccount();authNote("पढ़ाई और रिपोर्ट देखने के लिए पहले Login करें।");return;}clearStudyData();hideMainPanels();const card=document.getElementById("progressCard");card.style.display="block";card.querySelectorAll(".report-section").forEach(x=>x.classList.toggle("active",x.id===id));setBottomTab("reports");card.scrollIntoView({behavior:"smooth",block:"start"});}
 function toggleMenu(){const p=document.getElementById("menuPanel"),b=document.getElementById("menuToggle"),open=!p.classList.contains("open");p.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));b.textContent=open?"✕":"☰";}function closeMenu(){const p=document.getElementById("menuPanel"),b=document.getElementById("menuToggle");p.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="☰";}function chooseMode(mode){if(!studentLoggedIn){showAccount();authNote("पढ़ाई शुरू करने के लिए पहले Login करें।");return;}clearStudyData();isPracticeAttempt=false;setMode(mode);closeMenu();document.getElementById("studyCard").scrollIntoView({behavior:"smooth",block:"start"});}document.addEventListener("click",e=>{const p=document.getElementById("menuPanel"),b=document.getElementById("menuToggle");if(p&&b&&!p.contains(e.target)&&!b.contains(e.target))closeMenu();});
 const API_URL="https://rhahfromeeouetxlvmom.supabase.co/functions/v1/smart-service";
@@ -299,7 +323,7 @@ const AUTH_SUPABASE_URL="https://rhahfromeeouetxlvmom.supabase.co";
 const AUTH_SUPABASE_KEY="sb_publishable_x5ARh4tY75f8VHP0Qy_u5A_xpcroe6Q";
 let authClient=null,cloudSyncBusy=false,cloudSyncQueued=false;
 function authNote(message,isError=false){const el=document.getElementById("authMessage");if(el){const hideCloudSuccess=String(message||"").includes("आपकी पढ़ाई की रिपोर्ट मोबाइल और क्लाउड में सुरक्षित है");el.textContent=hideCloudSuccess?"":message;el.style.display=hideCloudSuccess?"none":"block";el.style.color=isError?"#ff8585":"#a8e8c7";}}
-function updateAuthUI(user){studentLoggedIn=!!user;const card=document.getElementById("authCard"),status=document.getElementById("authStatus"),register=document.getElementById("registerBtn"),login=document.getElementById("loginBtn"),logout=document.getElementById("logoutBtn"),menuLogin=document.getElementById("menuLoginBtn"),menuLogout=document.getElementById("menuLogoutBtn"),study=document.getElementById("studyCard"),welcome=document.getElementById("welcomeCard"),progress=document.getElementById("progressCard");if(user){if(card)card.style.display="none";if(study)study.style.display="none";if(welcome)welcome.style.display="none";if(progress)progress.style.display="none";const home=document.getElementById("homeDashboard");if(home)home.style.display="block";if(status)status.textContent="लॉगिन है";if(register)register.style.display="none";if(login)login.style.display="none";if(logout)logout.style.display="none";if(menuLogin)menuLogin.style.display="none";if(menuLogout)menuLogout.style.display="block";}else{if(card)card.style.display="none";if(study)study.style.display="none";if(welcome)welcome.style.display="none";if(progress)progress.style.display="none";const home=document.getElementById("homeDashboard");if(home)home.style.display="block";if(status)status.textContent="स्थिति: लॉगिन नहीं है";if(register)register.style.display="block";if(login)login.style.display="block";if(logout)logout.style.display="none";if(menuLogin)menuLogin.style.display="block";if(menuLogout)menuLogout.style.display="none";}}
+function updateAuthUI(user){studentLoggedIn=!!user;const card=document.getElementById("authCard");if(card)card.classList.toggle("is-logged-in",!!user);const status=document.getElementById("authStatus"),register=document.getElementById("registerBtn"),login=document.getElementById("loginBtn"),logout=document.getElementById("logoutBtn"),menuLogin=document.getElementById("menuLoginBtn"),menuLogout=document.getElementById("menuLogoutBtn"),study=document.getElementById("studyCard"),welcome=document.getElementById("welcomeCard"),progress=document.getElementById("progressCard");if(user){if(card)card.style.display="none";if(study)study.style.display="none";if(welcome)welcome.style.display="none";if(progress)progress.style.display="none";const home=document.getElementById("homeDashboard");if(home)home.style.display="block";if(status)status.textContent="लॉगिन है";if(register)register.style.display="none";if(login)login.style.display="none";if(logout)logout.style.display="none";if(menuLogin)menuLogin.style.display="none";if(menuLogout)menuLogout.style.display="block";}else{if(card)card.style.display="none";if(study)study.style.display="none";if(welcome)welcome.style.display="none";if(progress)progress.style.display="none";const home=document.getElementById("homeDashboard");if(home)home.style.display="block";if(status)status.textContent="स्थिति: लॉगिन नहीं है";if(register)register.style.display="block";if(login)login.style.display="block";if(logout)logout.style.display="none";if(menuLogin)menuLogin.style.display="block";if(menuLogout)menuLogout.style.display="none";}}
 function progressFingerprint(r){return [r.className||"",r.subject||"",r.chapter||"",r.total||0,r.correct||0,r.wrong||0,r.unanswered||0,r.percentage||0,r.date||"",r.testType||""].join("¦");}
 function mergeProgress(localRows,cloudRows){const seen=new Set(),out=[];for(const row of [...(Array.isArray(localRows)?localRows:[]),...(Array.isArray(cloudRows)?cloudRows:[])]){if(!row||typeof row!=="object")continue;const key=progressFingerprint(row);if(!seen.has(key)){seen.add(key);out.push(row);}}return out;}
 async function getSignedInUser(){if(!authClient)return null;const result=await authClient.auth.getUser();if(result.error)throw result.error;return result.data.user||null;}
