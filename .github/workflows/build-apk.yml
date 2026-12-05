@@ -1,0 +1,242 @@
+name: Build APK
+
+env:
+  APP_NAME: "AI Smart Study"
+  APP_ID: "com.vklohamror.aismartstudy"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Web files
+        run: |
+          if [ ! -f index.html ]; then
+            echo "ERROR: index.html not found"
+            exit 1
+          fi
+          mkdir -p www
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='www' \
+            --exclude='android' --exclude='node_modules' --exclude='assets' \
+            --exclude='package.json' --exclude='package-lock.json' \
+            --exclude='capacitor.config.json' ./ www/
+
+      - name: Capacitor setup
+        run: |
+          npm init -y > /dev/null
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6
+          cat > capacitor.config.json <<EOF
+          {
+            "appId": "$APP_ID",
+            "appName": "$APP_NAME",
+            "webDir": "www"
+          }
+          EOF
+          npx cap add android
+
+      - name: App logo (logo.png)
+        run: |
+          if [ -f logo.png ]; then
+            mkdir -p assets
+            cp logo.png assets/icon-only.png
+            cp logo.png assets/icon-foreground.png
+            python3 - <<'PY'
+          import zlib, struct
+          w = h = 1024
+          raw = b''.join(b'\x00' + b'\xff\xff\xff' * w for _ in range(h))
+          def chunk(t, d):
+              c = struct.pack('>I', len(d)) + t + d
+              return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+          png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b'')
+          open('assets/icon-background.png', 'wb').write(png)
+          PY
+            npx --yes @capacitor/assets@3 generate --android || echo "logo step skipped"
+            if ! ls android/app/src/main/res/mipmap-*/ic_launcher_background.* > /dev/null 2>&1; then
+              echo "adaptive background missing, using simple icon"
+              rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            fi
+          else
+            echo "logo.png not found, default icon will be used"
+          fi
+
+      - name: PDF save and print support
+        run: |
+          MAIN=$(find android/app/src/main/java -name MainActivity.java | head -n 1)
+          echo "Patching $MAIN"
+          cat > "$MAIN" <<EOF
+          package $APP_ID;
+
+          import android.content.ContentValues;
+          import android.content.Context;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.CancellationSignal;
+          import android.os.Environment;
+          import android.os.ParcelFileDescriptor;
+          import android.print.PageRange;
+          import android.print.PrintAttributes;
+          import android.print.PrintDocumentAdapter;
+          import android.print.PrintDocumentInfo;
+          import android.print.PrintManager;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.webkit.JavascriptInterface;
+          import android.widget.Toast;
+          import com.getcapacitor.BridgeActivity;
+          import java.io.File;
+          import java.io.FileInputStream;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+          import java.io.OutputStream;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              getBridge().getWebView().addJavascriptInterface(new PdfBridge(this), "Android");
+            }
+          }
+
+          class PdfBridge {
+            private final MainActivity act;
+
+            PdfBridge(MainActivity a) {
+              act = a;
+            }
+
+            private void toast(final String m) {
+              act.runOnUiThread(new Runnable() {
+                public void run() {
+                  Toast.makeText(act, m, Toast.LENGTH_LONG).show();
+                }
+              });
+            }
+
+            @JavascriptInterface
+            public void savePdf(String base64, String name) {
+              try {
+                byte[] data = Base64.decode(base64, Base64.DEFAULT);
+                if (Build.VERSION.SDK_INT >= 29) {
+                  ContentValues v = new ContentValues();
+                  v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                  v.put(MediaStore.MediaColumns.MIME_TYPE, "application/pdf");
+                  v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                  Uri uri = act.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                  OutputStream os = act.getContentResolver().openOutputStream(uri);
+                  os.write(data);
+                  os.close();
+                } else {
+                  File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                  dir.mkdirs();
+                  FileOutputStream os = new FileOutputStream(new File(dir, name));
+                  os.write(data);
+                  os.close();
+                }
+                toast("PDF सेव हो गई (Downloads फोल्डर)");
+              } catch (Exception e) {
+                toast("PDF सेव नहीं हुई: " + e.getMessage());
+              }
+            }
+
+            @JavascriptInterface
+            public void printPdf(String base64, final String name) {
+              try {
+                byte[] data = Base64.decode(base64, Base64.DEFAULT);
+                final File f = new File(act.getCacheDir(), "print.pdf");
+                FileOutputStream os = new FileOutputStream(f);
+                os.write(data);
+                os.close();
+                act.runOnUiThread(new Runnable() {
+                  public void run() {
+                    PrintManager pm = (PrintManager) act.getSystemService(Context.PRINT_SERVICE);
+                    pm.print(name, new FileAdapter(f, name), null);
+                  }
+                });
+              } catch (Exception e) {
+                toast("प्रिंट नहीं हो पाया: " + e.getMessage());
+              }
+            }
+          }
+
+          class FileAdapter extends PrintDocumentAdapter {
+            private final File file;
+            private final String name;
+
+            FileAdapter(File f, String n) {
+              file = f;
+              name = n;
+            }
+
+            @Override
+            public void onLayout(PrintAttributes oldA, PrintAttributes newA, CancellationSignal cs, LayoutResultCallback cb, Bundle extras) {
+              if (cs.isCanceled()) {
+                cb.onLayoutCancelled();
+                return;
+              }
+              PrintDocumentInfo info = new PrintDocumentInfo.Builder(name)
+                  .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+                  .setPageCount(PrintDocumentInfo.PAGE_COUNT_UNKNOWN)
+                  .build();
+              cb.onLayoutFinished(info, true);
+            }
+
+            @Override
+            public void onWrite(PageRange[] pages, ParcelFileDescriptor dest, CancellationSignal cs, WriteResultCallback cb) {
+              try {
+                InputStream in = new FileInputStream(file);
+                OutputStream out = new FileOutputStream(dest.getFileDescriptor());
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                  out.write(buf, 0, n);
+                }
+                in.close();
+                out.close();
+                cb.onWriteFinished(new PageRange[] { PageRange.ALL_PAGES });
+              } catch (Exception e) {
+                cb.onWriteFailed(e.getMessage());
+              }
+            }
+          }
+          EOF
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Release link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk app.apk
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest app.apk --title "Latest APK" --notes "Auto-built APK"
