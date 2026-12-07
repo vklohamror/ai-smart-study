@@ -360,10 +360,67 @@ body.view-profile #studentProfileCard .profile-grid{grid-template-columns:repeat
 #studentCropModal .crop-actions button{flex:1 1 30%;min-height:38px}
 .student-print-photo{width:78px;height:92px;object-fit:cover;border:2px solid #d4a34c;border-radius:5px}
 
+
+/* ===== COLORFUL BLUE/YELLOW DASHBOARD INSPIRED BY THE PROVIDED REFERENCE ===== */
+:root{--navy:#061b58;--blue:#0878f9;--cyan:#08d7ed;--yellow:#ffd629;--orange:#ff8a00;--green:#39e51d;--pink:#fa1686;--purple:#b20cff}
+body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 82%)!important;color:#fff}
+.container{max-width:760px!important}
+.site-header{min-height:82px!important;padding:8px 4px!important;display:flex!important;justify-content:space-between!important;gap:8px!important;background:linear-gradient(110deg,#06194e,#0b3d9b 55%,#06194e)!important;border:1px solid #2e78ff;border-radius:0 0 18px 18px;box-shadow:0 5px 18px #0878ff55}
+.menu-toggle{position:static!important;transform:none!important;flex:0 0 42px!important;width:42px!important;height:42px!important;background:#0d2d72!important;border:1px solid #68baff!important;border-radius:12px!important;color:#fff!important}
+.header-brand{flex:1!important;justify-content:center!important;gap:8px!important;min-width:0!important}
+.header-brand .logo{width:52px!important;height:52px!important;flex:0 0 52px!important;font-size:31px!important;background:radial-gradient(circle,#fff 0 55%,#ffd52d 58% 64%,#0a2c73 67%)!important;box-shadow:0 0 14px #ffcf28!important}
+.site-header h1{font-size:clamp(20px,5.5vw,29px)!important;color:#fff!important;white-space:nowrap!important}
+.site-header h1 span{color:#ffdc24!important}
+.site-header .subtitle{font-size:clamp(10px,2.8vw,13px)!important;color:#fff3a6!important;margin-top:3px!important}
+.header-actions{display:flex;gap:5px;flex:0 0 auto;align-items:center}
+.header-actions button{width:34px;height:38px;margin:0;padding:0;background:#0d2d72;border:1px solid #6aaaff;border-radius:50%;font-size:17px}
+.menu-panel{top:calc(100% + 5px)!important;left:4px!important;right:auto!important;background:#071b4b!important;border:1px solid #4aa8ff!important}
+.home-vibrant{max-width:100%!important;margin:8px auto 96px!important;display:flex!important;flex-direction:column!important;gap:9px!important}
+.home-welcome{min-height:clamp(150px,24dvh,205px)!important;margin:0!important;padding:14px!important;border:2px solid #ffd32c!important;border-radius:20px!important;background:radial-gradient(ellipse at 78% 65%,#126fe4 0,#0b3b9b 35%,#06194e 78%)!important;box-shadow:0 0 18px #159dff99,inset 0 0 16px #ffd52c33!important}
+.home-welcome:after{border:1px solid #ffffff70!important;border-radius:15px!important}
+.hero-copy{max-width:62%!important;z-index:3!important}
+.welcome-kicker{display:inline-block;background:#ffdb32;color:#08215b;font-weight:900;font-size:clamp(13px,3.4vw,17px);padding:5px 10px;border-radius:8px;transform:rotate(-2deg);margin-bottom:6px}
+.hero-copy h2{font-size:clamp(22px,5.5vw,31px)!important;line-height:1.15!important;margin:2px 0 6px!important;text-shadow:0 2px 4px #00133e}
+.hero-copy h2 span{color:#ffdf28!important}
+.hero-copy p{font-size:clamp(12px,3vw,15px)!important;color:#fff!important;font-weight:700;margin:0 0 10px!important}
+.hero-cta{padding:9px 15px!important;font-size:13px!important;background:linear-gradient(90deg,#ff9b00,#ffe331)!important;color:#10245b!important;box-shadow:0 3px 12px #ffc92899!important}
+.hero-art{position:absolute;right:2%;bottom:0;width:43%;height:100%;display:flex;align-items:flex-end;justify-content:center;z-index:2}
+.hero-robot{font-size:clamp(68px,17vw,112px);filter:drop-shadow(0 0 8px #28d9ff);transform:translateX(-18px)}
+.hero-student{font-size:clamp(58px,14vw,92px);filter:drop-shadow(0 0 8px #ffcf29);transform:translate(-6px,5px)}
+.hero-light{position:absolute;top:8px;right:30%;font-size:28px;filter:drop-shadow(0 0 8px #ffdf25)}
+.hero-books{position:absolute;bottom:5px;right:0;font-size:24px}
+.hero-stars{position:absolute;right:34%;top:45%;color:#ffe32d;font-size:18px;text-shadow:0 0 10px #fff}
+.home-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
+.stat-card{min-height:62px!important;margin:0!important;padding:7px!important;border:1px solid #5a9dff!important;border-radius:13px!important;background:linear-gradient(145deg,#0b3e9b,#071a4d)!important;box-shadow:inset 0 0 12px #54baff33,0 3px 9px #00103c!important;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:6px}
+.stat-card .stat-icon{grid-row:span 2;font-size:23px!important}
+.stat-card b{font-size:20px!important;color:#ffdf2c!important;line-height:1}
+.stat-card small{font-size:10px!important;color:#fff!important}
+.home-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feature-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:clamp(92px,14vh,125px);margin:0!important;padding:8px 5px 10px!important;border:2px solid #ffffff99!important;border-radius:17px!important;color:#fff!important;text-align:center;box-shadow:inset 0 0 12px #ffffff55,0 4px 10px #0008!important;text-shadow:0 2px 3px #00123d;overflow:hidden}
+.feature-tile>span{font-size:clamp(27px,7vw,42px);line-height:1.1;margin-bottom:4px;filter:drop-shadow(0 2px 3px #0008)}
+.feature-tile b{font-size:clamp(12px,3.3vw,16px);line-height:1.15}
+.feature-tile small{font-size:clamp(9px,2.5vw,11px);line-height:1.2;margin-top:3px;color:#fff!important}
+.feature-tile i{position:absolute;right:6px;bottom:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#061a50;color:#fff;font-style:normal;font-size:20px;line-height:1}
+.tile-subject{background:linear-gradient(145deg,#ffe34a,#ff8b00)!important;color:#09235c!important;text-shadow:none!important;border-color:#fff2a2!important}
+.tile-subject small{color:#14285b!important}.tile-test{background:linear-gradient(145deg,#26d8ff,#0759e9)!important}.tile-video{background:linear-gradient(145deg,#a2ff18,#09b92c)!important;color:#07351b!important;text-shadow:none!important}.tile-video small{color:#07351b!important}.tile-doubt{background:linear-gradient(145deg,#ed48ff,#7900df)!important}.tile-report{background:linear-gradient(145deg,#ff4a9d,#df004d)!important}.tile-topper{background:linear-gradient(145deg,#21f4e7,#008eaa)!important;color:#07324a!important;text-shadow:none!important}.tile-topper small{color:#07324a!important}
+.home-info-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.performance-panel,.quick-panel{min-width:0;min-height:102px;border:2px solid #369cff;border-radius:16px;background:linear-gradient(145deg,#092e7a,#06143c);box-shadow:inset 0 0 12px #39a8ff55,0 0 10px #167cff66;padding:9px;display:flex;align-items:center;gap:7px}
+.performance-icon{font-size:38px;flex:0 0 auto}
+.performance-copy{min-width:0;flex:1;text-align:center}.performance-copy b{font-size:13px;display:block}.performance-copy strong{display:block;font-size:25px;color:#ffe42d;line-height:1.1}.performance-copy small{font-size:10px;color:#ffdf40}
+.performance-track{height:9px;border-radius:20px;background:#08102c;border:1px solid #b4d8ff;overflow:hidden;margin:4px 0}.performance-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#23d400,#aaff00);border-radius:20px}
+.quick-panel{display:flex;flex-direction:column;align-items:stretch;gap:3px;border-color:#8ba8ff}.quick-panel>b{font-size:14px;color:#ffdf32}.quick-panel button{width:100%;margin:0;padding:2px 0;background:transparent;text-align:left;font-size:10px;color:#fff;line-height:1.3}
+.home-success-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:2px solid #ffd53a;border-radius:16px;background:linear-gradient(100deg,#ffb800,#fff078,#ffb800);color:#09265f;box-shadow:0 0 12px #ffce35aa;text-align:center}
+.home-success-banner>span{font-size:30px;flex:0 0 auto}.home-success-banner div{display:flex;flex-direction:column;min-width:0}.home-success-banner b{font-size:clamp(14px,3.8vw,19px)}.home-success-banner small{font-size:12px;color:#b32819;font-weight:900}
+.home-vibrant~.bottom-nav,.bottom-nav{background:linear-gradient(145deg,#061c54,#030a20)!important;border:1px solid #4b8cff!important;box-shadow:0 0 16px #147dff77!important}
+.bottom-nav-item.active{background:linear-gradient(145deg,#ffdf27,#ff8100)!important;color:#08245b!important;box-shadow:0 0 12px #ffc928!important}
+.bottom-nav-item{color:#fff!important}
+@media(max-width:390px){.home-vibrant{gap:7px!important}.home-welcome{min-height:145px!important}.home-feature-grid{gap:6px}.feature-tile{min-height:88px;padding:6px 3px!important}.feature-tile>span{font-size:27px}.feature-tile b{font-size:11px}.feature-tile small{font-size:8px}.home-info-panels{gap:6px}.performance-panel,.quick-panel{padding:7px;min-height:94px}.performance-icon{font-size:30px}}
+@media(max-height:760px){.home-vibrant{gap:6px!important;margin-top:5px!important}.home-welcome{min-height:132px!important}.feature-tile{min-height:82px!important}.performance-panel,.quick-panel{min-height:84px!important}.home-success-banner{padding:5px 9px!important}.home-success-banner>span{font-size:24px}}
+
 </style>
 </head>
 <body><div class="container">
-<header class="site-header"><div class="header-brand"><div class="logo">🎓</div><div><h1>AI Smart Study</h1><div class="subtitle">सीखें • समझें • आगे बढ़ें</div></div></div><button type="button" class="menu-toggle" id="menuToggle" aria-label="मेनू खोलें" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="menu-panel" id="menuPanel">
+<header class="site-header"><button type="button" class="menu-toggle" id="menuToggle" aria-label="मेनू खोलें" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="header-brand"><div class="logo">🎓</div><div><h1><span>AI</span> स्मार्ट स्टडी</h1><div class="subtitle">सीखें • अभ्यास करें • सफल बनें</div></div></div><div class="header-actions"><button type="button" aria-label="सूचनाएँ" onclick="toggleMenu()">🔔</button><button type="button" aria-label="सेटिंग्स" onclick="toggleMenu()">⚙️</button></div><div class="menu-panel" id="menuPanel">
 <div class="menu-title">📊 विद्यार्थी रिपोर्ट</div>
 
 
@@ -377,34 +434,35 @@ body.view-profile #studentProfileCard .profile-grid{grid-template-columns:repeat
 <button class="menu-item" id="menuLogoutBtn" style="display:none" onclick="logoutStudent();closeMenu()">🚪 लॉगआउट</button>
 </div></header>
 
-<main id="homeDashboard" class="home-dashboard">
-  <section class="hero-banner">
+<main id="homeDashboard" class="home-dashboard home-vibrant">
+  <section class="hero-banner home-welcome">
     <div class="hero-copy">
-      <h2>आपका <span>AI</span> पढ़ाई साथी</h2>
-      <p>सीखें • अभ्यास करें • अपने सपनों को करें साकार</p>
-      <button type="button" class="hero-cta" onclick="openStudyMode('question')">▶ आज से शुरू करें</button>
+      <div class="welcome-kicker">🌟 आपका स्वागत है</div>
+      <h2>आपका <span>AI शिक्षक</span></h2>
+      <p>बड़े सपने देखो… और उन्हें पूरा करो!</p>
+      <button type="button" class="hero-cta" onclick="openStudyMode('question')">▶ पढ़ाई शुरू करें</button>
     </div>
-    <div class="hero-mascot" aria-hidden="true"><div class="bulb">💡</div><div class="student-mascot">🧑🏻‍🎓</div><div class="book-mascot">📚</div></div>
+    <div class="hero-art" aria-hidden="true"><div class="hero-light">💡</div><div class="hero-robot">🤖</div><div class="hero-student">🧑🏻‍🎓</div><div class="hero-books">📚</div></div>
+    <div class="hero-stars" aria-hidden="true">✦　✧　✦</div>
   </section>
   <section class="home-stats" aria-label="पढ़ाई के आँकड़े">
-    <div class="stat-card"><span class="stat-icon">📖</span><b id="homeSubjectCount">5</b><small>कुल विषय</small></div>
+    <div class="stat-card"><span class="stat-icon">📖</span><b id="homeSubjectCount">12</b><small>कुल विषय</small></div>
     <div class="stat-card"><span class="stat-icon">☑️</span><b id="homeTestCount">0</b><small>कुल टेस्ट</small></div>
     <div class="stat-card"><span class="stat-icon">🏆</span><b id="homeAverage">0%</b><small>औसत स्कोर</small></div>
   </section>
-  <div class="section-heading"><span></span><h2>पढ़ाई शुरू करें</h2><span></span></div>
-  <section class="study-tiles">
-    <button class="study-tile" onclick="openStudyMode('question')"><span class="tile-icon">🎬</span><b>AI विषय से पूछें</b><small>तुरंत उत्तर पाएं</small><i>›</i></button>
-    <button class="study-tile" onclick="openStudyMode('chapter')"><span class="tile-icon">📖</span><b>अध्याय सम्पूर्ण</b><small>सभी चैप्टर एक जगह</small><i>›</i></button>
-    <button class="study-tile" onclick="openStudyMode('mcq')"><span class="tile-icon">📝</span><b>MCQ अभ्यास</b><small>ऑनलाइन टेस्ट दें</small><i>›</i></button>
-    <button class="study-tile" onclick="openStudyMode('daily')"><span class="tile-icon">⏱️</span><b>तेज़ी टेस्ट</b><small>अपनी तैयारी जांचें</small><i>›</i></button>
-    <button class="study-tile" onclick="openStudyMode('board')"><span class="tile-icon">🎯</span><b>बोर्ड परीक्षा तैयारी</b><small>100% सफलता के लिए</small><i>›</i></button>
-    <button class="study-tile" onclick="showReportSection('reportOverview')"><span class="tile-icon">📊</span><b>मेरी प्रगति</b><small>अपनी प्रगति देखें</small><i>›</i></button>
+  <section class="home-feature-grid" aria-label="मुख्य सुविधाएँ">
+    <button class="feature-tile tile-subject" onclick="showSubjectsPage()"><span>📖</span><b>विषय चुनें</b><small>सभी विषयों की पढ़ाई</small><i>›</i></button>
+    <button class="feature-tile tile-test" onclick="showTestsPage()"><span>📋</span><b>टेस्ट सीरीज़</b><small>अपनी तैयारी जाँचें</small><i>›</i></button>
+    <button class="feature-tile tile-video" onclick="openStudyMode('chapter')"><span>▶️</span><b>वीडियो क्लासेस</b><small>अध्याय सीखें</small><i>›</i></button>
+    <button class="feature-tile tile-doubt" onclick="openStudyMode('question')"><span>💬</span><b>संदेह समाधान</b><small>पूछें और जवाब पाएँ</small><i>›</i></button>
+    <button class="feature-tile tile-report" onclick="showReportSection('reportOverview')"><span>📊</span><b>मेरी रिपोर्ट</b><small>अपनी प्रगति देखें</small><i>›</i></button>
+    <button class="feature-tile tile-topper" onclick="showReportSection('reportAchievements')"><span>🏆</span><b>टॉपर ज़ोन</b><small>अपनी उपलब्धियाँ देखें</small><i>›</i></button>
   </section>
-  <div class="home-shortcuts">
-    <button type="button" onclick="showReportSection('reportOverview')">📊 मेरी रिपोर्ट</button>
-    <button type="button" onclick="showPremiumNotice()">👑 प्रीमियम सदस्य बनें</button>
-  </div>
-  <div class="home-tagline"><span></span><b>AI Smart Study – बेहतर शिक्षा, उज्ज्वल भविष्य</b><span></span></div>
+  <section class="home-info-panels">
+    <div class="performance-panel"><div class="performance-icon">🏆</div><div class="performance-copy"><b>आपका प्रदर्शन</b><strong id="homePerformanceValue">0%</strong><div class="performance-track"><span id="homePerformanceBar"></span></div><small>⭐ लगातार अभ्यास करें!</small></div></div>
+    <div class="quick-panel"><b>⚡ त्वरित पहुँच</b><button onclick="openStudyMode('chapter')">✅ अध्याय समझें</button><button onclick="openStudyMode('mcq')">✅ MCQ अभ्यास</button><button onclick="openStudyMode('daily')">✅ दैनिक टेस्ट</button></div>
+  </section>
+  <div class="home-success-banner"><span>🎯</span><div><b>सफलता आपका अधिकार है!</b><small>AI स्मार्ट स्टडी के साथ…</small></div><span>🚀</span></div>
 </main>
 <nav class="bottom-nav" id="bottomNav" aria-label="मुख्य नेविगेशन">
   <button class="bottom-nav-item active" data-tab="home" onclick="setBottomTab('home');showHome()"><span>⌂</span><small>होम</small></button>
@@ -646,5 +704,11 @@ const __finalStudy=openStudyMode;openStudyMode=function(mode){__finalStudy(mode)
 const __finalAnswer=getAnswer;getAnswer=async function(){document.body.classList.remove('has-answer');await __finalAnswer();if(document.getElementById('answerCard').style.display!=='none'){document.body.classList.add('view-study','has-answer');}};
 const __finalQuiz=showQuiz;showQuiz=function(q,d){__finalQuiz(q,d);document.body.classList.add('view-study','has-answer');document.body.classList.remove('view-report','view-profile','home-fixed');const a=document.getElementById('answerCard');a.style.display='block';a.scrollTop=0;};
 const __finalHome=showHome;showHome=function(){document.body.classList.remove('view-report','view-profile','view-study','has-answer');document.getElementById('studentProfileCard').style.display='none';__finalHome();};
+
+
+/* Keep the colorful home performance panel synchronized with the existing report totals. */
+function refreshHomePerformancePanel(){try{const h=typeof getProgress==='function'?getProgress():[];const total=h.reduce((a,x)=>a+Number(x.total||0),0);const correct=h.reduce((a,x)=>a+Number(x.correct||0),0);const pct=total?Math.round(correct/total*100):0;const v=document.getElementById('homePerformanceValue'),b=document.getElementById('homePerformanceBar');if(v)v.textContent=pct+'%';if(b)b.style.width=pct+'%';}catch(e){}}
+const __homePerfRender=renderProgress;renderProgress=function(){__homePerfRender();refreshHomePerformancePanel();};
+document.addEventListener('DOMContentLoaded',refreshHomePerformancePanel);
 
 </script></body></html>
