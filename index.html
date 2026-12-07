@@ -478,6 +478,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 
 <div class="card" id="authCard"><h2>🔐 विद्यार्थी अकाउंट</h2><p class="hint">ईमेल से अकाउंट बनाएँ या लॉगिन करें। लॉगिन करने पर आपकी टेस्ट रिपोर्ट क्लाउड में सुरक्षित होगी।</p><div id="authStatus" class="hint">स्थिति: लॉगिन नहीं है</div><label for="authEmail">ईमेल</label><input id="authEmail" type="email" autocomplete="email" placeholder="अपना ईमेल लिखें"><label for="authPassword">पासवर्ड</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर"><button class="primary" type="button" id="registerBtn">📝 नया अकाउंट बनाएँ</button><button class="secondary" type="button" id="loginBtn">🔑 लॉगिन करें</button><button class="secondary" type="button" id="logoutBtn" style="display:none">🚪 लॉगआउट</button><div id="authMessage" class="hint" role="status" aria-live="polite" style="margin-top:10px"></div></div>
 <div class="card student-profile-card" id="studentProfileCard" style="display:none">
  <div class="profile-head"><div class="profile-avatar-wrap"><img id="studentPhotoPreview" alt="विद्यार्थी फोटो" src=""/><span id="studentPhotoFallback">🎓</span></div><div><h2>👤 विद्यार्थी प्रोफाइल</h2><p class="hint">अपनी जानकारी भरें। यही जानकारी रिपोर्ट और PDF के सबसे ऊपर दिखाई जाएगी।</p></div></div>
+ <div id="studentProfileSummary" class="student-profile-summary"></div><button class="primary" id="editStudentProfileBtn" type="button" onclick="openStudentProfileEditor()">✏️ प्रोफाइल एडिट करें</button><div id="studentProfileEditor" style="display:none">
  <label for="studentPhoto">विद्यार्थी की फोटो</label><input id="studentPhoto" type="file" accept="image/*" onchange="previewStudentPhoto(event)">
  <div class="profile-grid">
   <div><label for="studentFullName">विद्यार्थी का पूरा नाम *</label><input id="studentFullName" autocomplete="name" placeholder="बच्चे का नाम"></div>
@@ -487,7 +488,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 
   <div><label for="studentRollNumber">रोल नंबर *</label><input id="studentRollNumber" placeholder="रोल नंबर"></div>
   <div><label for="studentSection">सेक्शन (वैकल्पिक)</label><input id="studentSection" placeholder="जैसे A / B"></div>
  </div>
- <button class="primary" type="button" onclick="saveStudentProfile()">💾 विद्यार्थी जानकारी सेव करें</button><p class="hint" id="profileSaveStatus" role="status"></p>
+ <button class="primary" type="button" onclick="saveStudentProfile()">💾 विद्यार्थी जानकारी सेव करें</button><p class="hint" id="profileSaveStatus" role="status"></p></div>
 </div>
 <div class="card" id="studyCard"><h2>📚 अपनी पढ़ाई चुनें</h2><p class="hint" id="selectedModeHint">मेनू ☰ से पढ़ाई का प्रकार चुनें।</p>
 <label>कक्षा चुनें</label><select id="className">
@@ -710,5 +711,64 @@ const __finalHome=showHome;showHome=function(){document.body.classList.remove('v
 function refreshHomePerformancePanel(){try{const h=typeof getProgress==='function'?getProgress():[];const total=h.reduce((a,x)=>a+Number(x.total||0),0);const correct=h.reduce((a,x)=>a+Number(x.correct||0),0);const pct=total?Math.round(correct/total*100):0;const v=document.getElementById('homePerformanceValue'),b=document.getElementById('homePerformanceBar');if(v)v.textContent=pct+'%';if(b)b.style.width=pct+'%';}catch(e){}}
 const __homePerfRender=renderProgress;renderProgress=function(){__homePerfRender();refreshHomePerformancePanel();};
 document.addEventListener('DOMContentLoaded',refreshHomePerformancePanel);
+
+
+
+/* ===== FINAL AUTH / PROFILE SEPARATION ===== */
+(function(){
+ const body=document.body;
+ const $=id=>document.getElementById(id);
+ function hideAll(){['homeDashboard','welcomeCard','authCard','studentProfileCard','studyCard','progressCard','answerCard'].forEach(id=>{const e=$(id);if(e)e.style.display='none';});}
+ function authGate(tab,message){
+  clearStudyData();hideAll();body.classList.remove('home-fixed','view-profile','view-report','view-study','has-answer');body.classList.add('view-auth');
+  const a=$('authCard');if(a){a.classList.remove('is-authenticated');a.style.display='block';}
+  const r=$('registerBtn'),l=$('loginBtn'),o=$('logoutBtn');if(r)r.style.display='block';if(l)l.style.display='block';if(o)o.style.display='none';
+  const hint=a?.querySelector('p.hint');if(hint)hint.textContent='पढ़ाई, टेस्ट और रिपोर्ट का उपयोग करने के लिए अपना अकाउंट बनाएँ या लॉगिन करें।';
+  const status=$('authStatus');if(status)status.textContent='';
+  if(message)authNote(message);
+  setBottomTab(tab||'profile');window.scrollTo(0,0);
+ }
+ window.openStudentProfileEditor=function(){
+  const editor=$('studentProfileEditor');if(editor)editor.style.display='block';
+  const btn=$('editStudentProfileBtn');if(btn)btn.style.display='none';
+  loadStudentProfile();
+  setTimeout(()=>editor?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+ };
+ window.closeStudentProfileEditor=function(){const e=$('studentProfileEditor');if(e)e.style.display='none';const b=$('editStudentProfileBtn');if(b)b.style.display='block';renderStudentProfileSummary();};
+ window.renderStudentProfileSummary=function(){
+  const p=currentStudentProfile(),box=$('studentProfileSummary');if(!box)return;
+  const photo=p.photo?`<img class="profile-summary-photo" src="${p.photo}" alt="विद्यार्थी फोटो">`:'<div class="profile-summary-photo profile-summary-placeholder">🎓</div>';
+  const fields=[['विद्यार्थी का नाम',p.name],['पिता का नाम',p.father],['स्कूल',p.school],['कक्षा',p.className?('कक्षा '+p.className):''],['रोल नंबर',p.roll],['सेक्शन',p.section]].filter(x=>x[1]);
+  box.innerHTML=`<div class="profile-summary-head">${photo}<div><h3>${p.name?escapeHTML(p.name):'विद्यार्थी का नाम'}</h3><p>${p.className?'कक्षा '+escapeHTML(p.className):'अपनी विद्यार्थी जानकारी जोड़ें'}</p></div></div><div class="profile-summary-grid">${fields.length?fields.map(([k,v])=>`<div><small>${k}</small><b>${escapeHTML(String(v))}</b></div>`).join(''):'<p class="hint">अभी प्रोफाइल जानकारी सेव नहीं है। नीचे प्रोफाइल एडिट करें पर क्लिक करके जानकारी भरें।</p>'}</div>`;
+ };
+ const oldLoad=loadStudentProfile;loadStudentProfile=function(){oldLoad();renderStudentProfileSummary();};
+ const oldSave=saveStudentProfile;saveStudentProfile=function(){oldSave();const msg=$('profileSaveStatus')?.textContent||'';if(msg.includes('सेव हो गई')){renderStudentProfileSummary();closeStudentProfileEditor();}};
+ const oldPhoto=saveCroppedStudentPhoto; if(typeof oldPhoto==='function')saveCroppedStudentPhoto=function(){oldPhoto();setTimeout(renderStudentProfileSummary,100);};
+ showAccount=function(){if(studentLoggedIn){showStudentProfile();return;}authGate('profile');};
+ showSubjectsPage=function(){if(!studentLoggedIn){authGate('subjects','विषय पढ़ने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}openStudyMode('chapter');};
+ showTestsPage=function(){if(!studentLoggedIn){authGate('tests','टेस्ट देने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}openStudyMode('mcq');};
+ const oldReport=showReportSection;showReportSection=function(id){if(!studentLoggedIn){authGate('reports','रिपोर्ट देखने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}oldReport(id);body.classList.remove('view-auth','view-profile','view-study','has-answer','home-fixed');body.classList.add('view-report');['homeDashboard','welcomeCard','authCard','studentProfileCard','studyCard','answerCard'].forEach(k=>{const e=$(k);if(e)e.style.display='none';});if($('progressCard'))$('progressCard').style.display='block';setBottomTab('reports');window.scrollTo(0,0);};
+ const oldProfile=showStudentProfile;showStudentProfile=function(){if(!studentLoggedIn){authGate('profile','प्रोफाइल देखने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}oldProfile();body.classList.remove('view-auth','view-report','view-study','has-answer','home-fixed');body.classList.add('view-profile');['homeDashboard','welcomeCard','authCard','studyCard','progressCard','answerCard'].forEach(k=>{const e=$(k);if(e)e.style.display='none';});$('studentProfileCard').style.display='block';const ed=$('studentProfileEditor');if(ed)ed.style.display='none';const eb=$('editStudentProfileBtn');if(eb)eb.style.display='block';loadStudentProfile();renderStudentProfileSummary();setBottomTab('profile');window.scrollTo(0,0);};
+ const oldHome=showHome;showHome=function(){body.classList.remove('view-auth','view-profile','view-report','view-study','has-answer');oldHome();};
+ const oldUpdate=updateAuthUI;updateAuthUI=function(user){oldUpdate(user);if(user){body.classList.remove('view-auth');if(body.classList.contains('view-profile'))showStudentProfile();}else{body.classList.remove('view-profile');}};
+ // Keep auth card and profile card mutually exclusive regardless of legacy CSS rules.
+ const style=document.createElement('style');style.textContent=`
+ body.view-auth #homeDashboard,body.view-auth .welcome-card,body.view-auth #studentProfileCard,body.view-auth #studyCard,body.view-auth #progressCard,body.view-auth #answerCard{display:none!important}
+ body.view-auth #authCard{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;margin:8px 0 78px!important}
+ body.view-auth .bottom-nav{position:fixed!important}
+ body.view-profile #authCard,body.view-profile #homeDashboard,body.view-profile .welcome-card,body.view-profile #studyCard,body.view-profile #progressCard,body.view-profile #answerCard{display:none!important}
+ body.view-profile #studentProfileCard{display:block!important}
+ #studentProfileEditor{margin-top:14px;border-top:1px solid #394050;padding-top:12px}
+ .student-profile-summary{margin:14px 0}
+ .profile-summary-head{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #34415b;border-radius:16px;background:linear-gradient(135deg,#101d3c,#152c58)}
+ .profile-summary-photo{width:82px;height:82px;flex:0 0 82px;border-radius:50%;object-fit:cover;border:3px solid #ffb52d;background:#222;display:grid;place-items:center}
+ .profile-summary-placeholder{font-size:38px;text-align:center;align-content:center}
+ .profile-summary-head h3{margin:0 0 5px;font-size:20px;color:#fff}.profile-summary-head p{margin:0;color:#d5e1ff;font-size:13px}
+ .profile-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+ .profile-summary-grid>div{background:#171b25;border:1px solid #343b4b;border-radius:10px;padding:9px;min-width:0}
+ .profile-summary-grid small{display:block;color:#aeb9cf;font-size:11px}.profile-summary-grid b{display:block;color:#fff;font-size:14px;overflow-wrap:anywhere}
+ @media(max-width:380px){.profile-summary-grid{grid-template-columns:1fr}}
+ `;document.head.appendChild(style);
+})();
 
 </script></body></html>
