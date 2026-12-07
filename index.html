@@ -361,66 +361,23 @@ body.view-profile #studentProfileCard .profile-grid{grid-template-columns:repeat
 .student-print-photo{width:78px;height:92px;object-fit:cover;border:2px solid #d4a34c;border-radius:5px}
 
 
-/* ===== COLORFUL BLUE/YELLOW DASHBOARD INSPIRED BY THE PROVIDED REFERENCE ===== */
-:root{--navy:#061b58;--blue:#0878f9;--cyan:#08d7ed;--yellow:#ffd629;--orange:#ff8a00;--green:#39e51d;--pink:#fa1686;--purple:#b20cff}
-body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 82%)!important;color:#fff}
-.container{max-width:760px!important}
-.site-header{min-height:82px!important;padding:8px 4px!important;display:flex!important;justify-content:space-between!important;gap:8px!important;background:linear-gradient(110deg,#06194e,#0b3d9b 55%,#06194e)!important;border:1px solid #2e78ff;border-radius:0 0 18px 18px;box-shadow:0 5px 18px #0878ff55}
-.menu-toggle{position:static!important;transform:none!important;flex:0 0 42px!important;width:42px!important;height:42px!important;background:#0d2d72!important;border:1px solid #68baff!important;border-radius:12px!important;color:#fff!important}
-.header-brand{flex:1!important;justify-content:center!important;gap:8px!important;min-width:0!important}
-.header-brand .logo{width:52px!important;height:52px!important;flex:0 0 52px!important;font-size:31px!important;background:radial-gradient(circle,#fff 0 55%,#ffd52d 58% 64%,#0a2c73 67%)!important;box-shadow:0 0 14px #ffcf28!important}
-.site-header h1{font-size:clamp(20px,5.5vw,29px)!important;color:#fff!important;white-space:nowrap!important}
-.site-header h1 span{color:#ffdc24!important}
-.site-header .subtitle{font-size:clamp(10px,2.8vw,13px)!important;color:#fff3a6!important;margin-top:3px!important}
-.header-actions{display:flex;gap:5px;flex:0 0 auto;align-items:center}
-.header-actions button{width:34px;height:38px;margin:0;padding:0;background:#0d2d72;border:1px solid #6aaaff;border-radius:50%;font-size:17px}
-.menu-panel{top:calc(100% + 5px)!important;left:4px!important;right:auto!important;background:#071b4b!important;border:1px solid #4aa8ff!important}
-.home-vibrant{max-width:100%!important;margin:8px auto 96px!important;display:flex!important;flex-direction:column!important;gap:9px!important}
-.home-welcome{min-height:clamp(150px,24dvh,205px)!important;margin:0!important;padding:14px!important;border:2px solid #ffd32c!important;border-radius:20px!important;background:radial-gradient(ellipse at 78% 65%,#126fe4 0,#0b3b9b 35%,#06194e 78%)!important;box-shadow:0 0 18px #159dff99,inset 0 0 16px #ffd52c33!important}
-.home-welcome:after{border:1px solid #ffffff70!important;border-radius:15px!important}
-.hero-copy{max-width:62%!important;z-index:3!important}
-.welcome-kicker{display:inline-block;background:#ffdb32;color:#08215b;font-weight:900;font-size:clamp(13px,3.4vw,17px);padding:5px 10px;border-radius:8px;transform:rotate(-2deg);margin-bottom:6px}
-.hero-copy h2{font-size:clamp(22px,5.5vw,31px)!important;line-height:1.15!important;margin:2px 0 6px!important;text-shadow:0 2px 4px #00133e}
-.hero-copy h2 span{color:#ffdf28!important}
-.hero-copy p{font-size:clamp(12px,3vw,15px)!important;color:#fff!important;font-weight:700;margin:0 0 10px!important}
-.hero-cta{padding:9px 15px!important;font-size:13px!important;background:linear-gradient(90deg,#ff9b00,#ffe331)!important;color:#10245b!important;box-shadow:0 3px 12px #ffc92899!important}
-.hero-art{position:absolute;right:2%;bottom:0;width:43%;height:100%;display:flex;align-items:flex-end;justify-content:center;z-index:2}
-.hero-robot{font-size:clamp(68px,17vw,112px);filter:drop-shadow(0 0 8px #28d9ff);transform:translateX(-18px)}
-.hero-student{font-size:clamp(58px,14vw,92px);filter:drop-shadow(0 0 8px #ffcf29);transform:translate(-6px,5px)}
-.hero-light{position:absolute;top:8px;right:30%;font-size:28px;filter:drop-shadow(0 0 8px #ffdf25)}
-.hero-books{position:absolute;bottom:5px;right:0;font-size:24px}
-.hero-stars{position:absolute;right:34%;top:45%;color:#ffe32d;font-size:18px;text-shadow:0 0 10px #fff}
-.home-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
-.stat-card{min-height:62px!important;margin:0!important;padding:7px!important;border:1px solid #5a9dff!important;border-radius:13px!important;background:linear-gradient(145deg,#0b3e9b,#071a4d)!important;box-shadow:inset 0 0 12px #54baff33,0 3px 9px #00103c!important;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:6px}
-.stat-card .stat-icon{grid-row:span 2;font-size:23px!important}
-.stat-card b{font-size:20px!important;color:#ffdf2c!important;line-height:1}
-.stat-card small{font-size:10px!important;color:#fff!important}
-.home-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.feature-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:clamp(92px,14vh,125px);margin:0!important;padding:8px 5px 10px!important;border:2px solid #ffffff99!important;border-radius:17px!important;color:#fff!important;text-align:center;box-shadow:inset 0 0 12px #ffffff55,0 4px 10px #0008!important;text-shadow:0 2px 3px #00123d;overflow:hidden}
-.feature-tile>span{font-size:clamp(27px,7vw,42px);line-height:1.1;margin-bottom:4px;filter:drop-shadow(0 2px 3px #0008)}
-.feature-tile b{font-size:clamp(12px,3.3vw,16px);line-height:1.15}
-.feature-tile small{font-size:clamp(9px,2.5vw,11px);line-height:1.2;margin-top:3px;color:#fff!important}
-.feature-tile i{position:absolute;right:6px;bottom:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#061a50;color:#fff;font-style:normal;font-size:20px;line-height:1}
-.tile-subject{background:linear-gradient(145deg,#ffe34a,#ff8b00)!important;color:#09235c!important;text-shadow:none!important;border-color:#fff2a2!important}
-.tile-subject small{color:#14285b!important}.tile-test{background:linear-gradient(145deg,#26d8ff,#0759e9)!important}.tile-video{background:linear-gradient(145deg,#a2ff18,#09b92c)!important;color:#07351b!important;text-shadow:none!important}.tile-video small{color:#07351b!important}.tile-doubt{background:linear-gradient(145deg,#ed48ff,#7900df)!important}.tile-report{background:linear-gradient(145deg,#ff4a9d,#df004d)!important}.tile-topper{background:linear-gradient(145deg,#21f4e7,#008eaa)!important;color:#07324a!important;text-shadow:none!important}.tile-topper small{color:#07324a!important}
-.home-info-panels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.performance-panel,.quick-panel{min-width:0;min-height:102px;border:2px solid #369cff;border-radius:16px;background:linear-gradient(145deg,#092e7a,#06143c);box-shadow:inset 0 0 12px #39a8ff55,0 0 10px #167cff66;padding:9px;display:flex;align-items:center;gap:7px}
-.performance-icon{font-size:38px;flex:0 0 auto}
-.performance-copy{min-width:0;flex:1;text-align:center}.performance-copy b{font-size:13px;display:block}.performance-copy strong{display:block;font-size:25px;color:#ffe42d;line-height:1.1}.performance-copy small{font-size:10px;color:#ffdf40}
-.performance-track{height:9px;border-radius:20px;background:#08102c;border:1px solid #b4d8ff;overflow:hidden;margin:4px 0}.performance-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#23d400,#aaff00);border-radius:20px}
-.quick-panel{display:flex;flex-direction:column;align-items:stretch;gap:3px;border-color:#8ba8ff}.quick-panel>b{font-size:14px;color:#ffdf32}.quick-panel button{width:100%;margin:0;padding:2px 0;background:transparent;text-align:left;font-size:10px;color:#fff;line-height:1.3}
-.home-success-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:2px solid #ffd53a;border-radius:16px;background:linear-gradient(100deg,#ffb800,#fff078,#ffb800);color:#09265f;box-shadow:0 0 12px #ffce35aa;text-align:center}
-.home-success-banner>span{font-size:30px;flex:0 0 auto}.home-success-banner div{display:flex;flex-direction:column;min-width:0}.home-success-banner b{font-size:clamp(14px,3.8vw,19px)}.home-success-banner small{font-size:12px;color:#b32819;font-weight:900}
-.home-vibrant~.bottom-nav,.bottom-nav{background:linear-gradient(145deg,#061c54,#030a20)!important;border:1px solid #4b8cff!important;box-shadow:0 0 16px #147dff77!important}
-.bottom-nav-item.active{background:linear-gradient(145deg,#ffdf27,#ff8100)!important;color:#08245b!important;box-shadow:0 0 12px #ffc928!important}
-.bottom-nav-item{color:#fff!important}
-@media(max-width:390px){.home-vibrant{gap:7px!important}.home-welcome{min-height:145px!important}.home-feature-grid{gap:6px}.feature-tile{min-height:88px;padding:6px 3px!important}.feature-tile>span{font-size:27px}.feature-tile b{font-size:11px}.feature-tile small{font-size:8px}.home-info-panels{gap:6px}.performance-panel,.quick-panel{padding:7px;min-height:94px}.performance-icon{font-size:30px}}
-@media(max-height:760px){.home-vibrant{gap:6px!important;margin-top:5px!important}.home-welcome{min-height:132px!important}.feature-tile{min-height:82px!important}.performance-panel,.quick-panel{min-height:84px!important}.home-success-banner{padding:5px 9px!important}.home-success-banner>span{font-size:24px}}
+.public-directory-tiles{margin-top:12px}
+.public-directory-card{border:1px solid #31558e;background:linear-gradient(145deg,#101b37,#10131d);}
+.public-directory-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.public-directory-head h2{margin:0 0 5px}
+.public-directory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.public-directory-item{padding:12px;border:1px solid #34445f;border-radius:12px;background:#171e2d;min-width:0}
+.public-directory-item b{display:block;color:#fff;margin-bottom:5px}
+.public-directory-item small{display:block;color:#c3cce0;line-height:1.45}
+.public-directory-item a{display:inline-block;margin-top:7px;color:#ffc34d;font-size:12px;overflow-wrap:anywhere}
+.public-directory-note{margin-top:12px;line-height:1.5}
+#customSubjectWrap{margin-top:8px}
+@media(max-width:560px){.public-directory-list{grid-template-columns:1fr}.public-directory-head{align-items:flex-start}}
 
 </style>
 </head>
 <body><div class="container">
-<header class="site-header"><button type="button" class="menu-toggle" id="menuToggle" aria-label="मेनू खोलें" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="header-brand"><div class="logo">🎓</div><div><h1><span>AI</span> स्मार्ट स्टडी</h1><div class="subtitle">सीखें • अभ्यास करें • सफल बनें</div></div></div><div class="header-actions"><button type="button" aria-label="सूचनाएँ" onclick="toggleMenu()">🔔</button><button type="button" aria-label="सेटिंग्स" onclick="toggleMenu()">⚙️</button></div><div class="menu-panel" id="menuPanel">
+<header class="site-header"><div class="header-brand"><div class="logo">🎓</div><div><h1>AI Smart Study</h1><div class="subtitle">सीखें • समझें • आगे बढ़ें</div></div></div><button type="button" class="menu-toggle" id="menuToggle" aria-label="मेनू खोलें" aria-expanded="false" onclick="toggleMenu()">☰</button><div class="menu-panel" id="menuPanel">
 <div class="menu-title">📊 विद्यार्थी रिपोर्ट</div>
 
 
@@ -434,35 +391,38 @@ body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 
 <button class="menu-item" id="menuLogoutBtn" style="display:none" onclick="logoutStudent();closeMenu()">🚪 लॉगआउट</button>
 </div></header>
 
-<main id="homeDashboard" class="home-dashboard home-vibrant">
-  <section class="hero-banner home-welcome">
+<main id="homeDashboard" class="home-dashboard">
+  <section class="hero-banner">
     <div class="hero-copy">
-      <div class="welcome-kicker">🌟 आपका स्वागत है</div>
-      <h2>आपका <span>AI शिक्षक</span></h2>
-      <p>बड़े सपने देखो… और उन्हें पूरा करो!</p>
-      <button type="button" class="hero-cta" onclick="openStudyMode('question')">▶ पढ़ाई शुरू करें</button>
+      <h2>आपका <span>AI</span> पढ़ाई साथी</h2>
+      <p>सीखें • अभ्यास करें • अपने सपनों को करें साकार</p>
+      <button type="button" class="hero-cta" onclick="openStudyMode('question')">▶ आज से शुरू करें</button>
     </div>
-    <div class="hero-art" aria-hidden="true"><div class="hero-light">💡</div><div class="hero-robot">🤖</div><div class="hero-student">🧑🏻‍🎓</div><div class="hero-books">📚</div></div>
-    <div class="hero-stars" aria-hidden="true">✦　✧　✦</div>
+    <div class="hero-mascot" aria-hidden="true"><div class="bulb">💡</div><div class="student-mascot">🧑🏻‍🎓</div><div class="book-mascot">📚</div></div>
   </section>
   <section class="home-stats" aria-label="पढ़ाई के आँकड़े">
-    <div class="stat-card"><span class="stat-icon">📖</span><b id="homeSubjectCount">12</b><small>कुल विषय</small></div>
+    <div class="stat-card"><span class="stat-icon">📖</span><b id="homeSubjectCount">5</b><small>कुल विषय</small></div>
     <div class="stat-card"><span class="stat-icon">☑️</span><b id="homeTestCount">0</b><small>कुल टेस्ट</small></div>
     <div class="stat-card"><span class="stat-icon">🏆</span><b id="homeAverage">0%</b><small>औसत स्कोर</small></div>
   </section>
-  <section class="home-feature-grid" aria-label="मुख्य सुविधाएँ">
-    <button class="feature-tile tile-subject" onclick="showSubjectsPage()"><span>📖</span><b>विषय चुनें</b><small>सभी विषयों की पढ़ाई</small><i>›</i></button>
-    <button class="feature-tile tile-test" onclick="showTestsPage()"><span>📋</span><b>टेस्ट सीरीज़</b><small>अपनी तैयारी जाँचें</small><i>›</i></button>
-    <button class="feature-tile tile-video" onclick="openStudyMode('chapter')"><span>▶️</span><b>वीडियो क्लासेस</b><small>अध्याय सीखें</small><i>›</i></button>
-    <button class="feature-tile tile-doubt" onclick="openStudyMode('question')"><span>💬</span><b>संदेह समाधान</b><small>पूछें और जवाब पाएँ</small><i>›</i></button>
-    <button class="feature-tile tile-report" onclick="showReportSection('reportOverview')"><span>📊</span><b>मेरी रिपोर्ट</b><small>अपनी प्रगति देखें</small><i>›</i></button>
-    <button class="feature-tile tile-topper" onclick="showReportSection('reportAchievements')"><span>🏆</span><b>टॉपर ज़ोन</b><small>अपनी उपलब्धियाँ देखें</small><i>›</i></button>
+  <div class="section-heading"><span></span><h2>पढ़ाई शुरू करें</h2><span></span></div>
+  <section class="study-tiles">
+    <button class="study-tile" onclick="openStudyMode('question')"><span class="tile-icon">🎬</span><b>AI विषय से पूछें</b><small>तुरंत उत्तर पाएं</small><i>›</i></button>
+    <button class="study-tile" onclick="openStudyMode('chapter')"><span class="tile-icon">📖</span><b>अध्याय सम्पूर्ण</b><small>सभी चैप्टर एक जगह</small><i>›</i></button>
+    <button class="study-tile" onclick="openStudyMode('mcq')"><span class="tile-icon">📝</span><b>MCQ अभ्यास</b><small>ऑनलाइन टेस्ट दें</small><i>›</i></button>
+    <button class="study-tile" onclick="openStudyMode('daily')"><span class="tile-icon">⏱️</span><b>तेज़ी टेस्ट</b><small>अपनी तैयारी जांचें</small><i>›</i></button>
+    <button class="study-tile" onclick="openStudyMode('board')"><span class="tile-icon">🎯</span><b>बोर्ड परीक्षा तैयारी</b><small>100% सफलता के लिए</small><i>›</i></button>
+    <button class="study-tile" onclick="showReportSection('reportOverview')"><span class="tile-icon">📊</span><b>मेरी प्रगति</b><small>अपनी प्रगति देखें</small><i>›</i></button>
   </section>
-  <section class="home-info-panels">
-    <div class="performance-panel"><div class="performance-icon">🏆</div><div class="performance-copy"><b>आपका प्रदर्शन</b><strong id="homePerformanceValue">0%</strong><div class="performance-track"><span id="homePerformanceBar"></span></div><small>⭐ लगातार अभ्यास करें!</small></div></div>
-    <div class="quick-panel"><b>⚡ त्वरित पहुँच</b><button onclick="openStudyMode('chapter')">✅ अध्याय समझें</button><button onclick="openStudyMode('mcq')">✅ MCQ अभ्यास</button><button onclick="openStudyMode('daily')">✅ दैनिक टेस्ट</button></div>
+  <section class="study-tiles public-directory-tiles" aria-label="सार्वजनिक जानकारी">
+    <button class="study-tile" type="button" onclick="showPublicDirectory('boards')"><span class="tile-icon">🏫</span><b>बोर्ड देखें</b><small>CBSE, HBSE और राज्य बोर्ड</small><i>›</i></button>
+    <button class="study-tile" type="button" onclick="showPublicDirectory('states')"><span class="tile-icon">🇮🇳</span><b>राज्य / केंद्र शासित प्रदेश</b><small>ऐप की उपलब्धता देखें</small><i>›</i></button>
   </section>
-  <div class="home-success-banner"><span>🎯</span><div><b>सफलता आपका अधिकार है!</b><small>AI स्मार्ट स्टडी के साथ…</small></div><span>🚀</span></div>
+  <div class="home-shortcuts">
+    <button type="button" onclick="showReportSection('reportOverview')">📊 मेरी रिपोर्ट</button>
+    <button type="button" onclick="showPremiumNotice()">👑 प्रीमियम सदस्य बनें</button>
+  </div>
+  <div class="home-tagline"><span></span><b>AI Smart Study – बेहतर शिक्षा, उज्ज्वल भविष्य</b><span></span></div>
 </main>
 <nav class="bottom-nav" id="bottomNav" aria-label="मुख्य नेविगेशन">
   <button class="bottom-nav-item active" data-tab="home" onclick="setBottomTab('home');showHome()"><span>⌂</span><small>होम</small></button>
@@ -472,13 +432,19 @@ body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 
   <button class="bottom-nav-item" data-tab="profile" onclick="setBottomTab('profile');showStudentProfile()"><span>♟</span><small>प्रोफाइल</small></button>
 </nav>
 
+<div class="card public-directory-card" id="publicDirectoryCard" style="display:none">
+ <div class="public-directory-head"><div><h2 id="publicDirectoryTitle">🇮🇳 भारत की शिक्षा जानकारी</h2><p class="hint" id="publicDirectoryIntro">बिना अकाउंट बनाए जानकारी देखें।</p></div><button type="button" class="secondary" onclick="closePublicDirectory()">← होम</button></div>
+ <input id="directorySearch" type="search" placeholder="राज्य या बोर्ड का नाम खोजें..." oninput="filterPublicDirectory()" aria-label="राज्य या बोर्ड खोजें">
+ <div id="publicDirectoryList" class="public-directory-list"></div>
+ <p class="hint public-directory-note" id="publicDirectoryNote"></p>
+</div>
+
 <div class="card welcome-card" id="welcomeCard"><h2>🌟 स्वागत है!</h2><p><b>AI शिक्षक: विनोद कुमार</b></p><p><b>कक्षा 1 से 12 तक के विद्यार्थियों के लिए आपका AI शिक्षक।</b></p><p class="hint">सवाल पूछें, अध्याय आसान भाषा में समझें, MCQ अभ्यास करें और बोर्ड परीक्षा की तैयारी करें। हिंदी, English और Hinglish में Step-by-Step सीखें।</p><div class="welcome-features">🤖 सवाल-जवाब　📚 अध्याय समझें<br>🎯 MCQ अभ्यास　⏱️ Daily Test<br>📝 बोर्ड तैयारी　📊 प्रगति रिपोर्ट</div><button class="primary" type="button" onclick="document.getElementById('studyCard').scrollIntoView({behavior:'smooth'});">📚 पढ़ाई शुरू करें</button></div>
 
 
 <div class="card" id="authCard"><h2>🔐 विद्यार्थी अकाउंट</h2><p class="hint">ईमेल से अकाउंट बनाएँ या लॉगिन करें। लॉगिन करने पर आपकी टेस्ट रिपोर्ट क्लाउड में सुरक्षित होगी।</p><div id="authStatus" class="hint">स्थिति: लॉगिन नहीं है</div><label for="authEmail">ईमेल</label><input id="authEmail" type="email" autocomplete="email" placeholder="अपना ईमेल लिखें"><label for="authPassword">पासवर्ड</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर"><button class="primary" type="button" id="registerBtn">📝 नया अकाउंट बनाएँ</button><button class="secondary" type="button" id="loginBtn">🔑 लॉगिन करें</button><button class="secondary" type="button" id="logoutBtn" style="display:none">🚪 लॉगआउट</button><div id="authMessage" class="hint" role="status" aria-live="polite" style="margin-top:10px"></div></div>
 <div class="card student-profile-card" id="studentProfileCard" style="display:none">
  <div class="profile-head"><div class="profile-avatar-wrap"><img id="studentPhotoPreview" alt="विद्यार्थी फोटो" src=""/><span id="studentPhotoFallback">🎓</span></div><div><h2>👤 विद्यार्थी प्रोफाइल</h2><p class="hint">अपनी जानकारी भरें। यही जानकारी रिपोर्ट और PDF के सबसे ऊपर दिखाई जाएगी।</p></div></div>
- <div id="studentProfileSummary" class="student-profile-summary"></div><button class="primary" id="editStudentProfileBtn" type="button" onclick="openStudentProfileEditor()">✏️ प्रोफाइल एडिट करें</button><div id="studentProfileEditor" style="display:none">
  <label for="studentPhoto">विद्यार्थी की फोटो</label><input id="studentPhoto" type="file" accept="image/*" onchange="previewStudentPhoto(event)">
  <div class="profile-grid">
   <div><label for="studentFullName">विद्यार्थी का पूरा नाम *</label><input id="studentFullName" autocomplete="name" placeholder="बच्चे का नाम"></div>
@@ -488,12 +454,12 @@ body{background:radial-gradient(ellipse at 50% 0%,#123c9b 0,#071947 38%,#050b20 
   <div><label for="studentRollNumber">रोल नंबर *</label><input id="studentRollNumber" placeholder="रोल नंबर"></div>
   <div><label for="studentSection">सेक्शन (वैकल्पिक)</label><input id="studentSection" placeholder="जैसे A / B"></div>
  </div>
- <button class="primary" type="button" onclick="saveStudentProfile()">💾 विद्यार्थी जानकारी सेव करें</button><p class="hint" id="profileSaveStatus" role="status"></p></div>
+ <button class="primary" type="button" onclick="saveStudentProfile()">💾 विद्यार्थी जानकारी सेव करें</button><p class="hint" id="profileSaveStatus" role="status"></p>
 </div>
 <div class="card" id="studyCard"><h2>📚 अपनी पढ़ाई चुनें</h2><p class="hint" id="selectedModeHint">मेनू ☰ से पढ़ाई का प्रकार चुनें।</p>
 <label>कक्षा चुनें</label><select id="className">
 <option value="1">कक्षा 1</option><option value="2">कक्षा 2</option><option value="3">कक्षा 3</option><option value="4">कक्षा 4</option><option value="5">कक्षा 5</option><option value="6">कक्षा 6</option><option value="7">कक्षा 7</option><option value="8">कक्षा 8</option><option value="9">कक्षा 9</option><option value="10" selected>कक्षा 10</option><option value="11">कक्षा 11</option><option value="12">कक्षा 12</option></select>
-<label>विषय चुनें</label><select id="subject"><option value="Maths">गणित (Maths)</option><option value="Science">विज्ञान (Science)</option><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Social Science">सामाजिक विज्ञान</option><option value="History">इतिहास</option><option value="Geography">भूगोल</option><option value="Economics">अर्थशास्त्र</option><option value="Physics">भौतिक विज्ञान</option><option value="Chemistry">रसायन विज्ञान</option><option value="Biology">जीव विज्ञान</option><option value="General">अन्य विषय</option></select>
+<label>विषय चुनें</label><select id="subject" onchange="toggleCustomSubject()"><option value="Maths">गणित (Maths)</option><option value="Science">विज्ञान (Science)</option><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Social Science">सामाजिक विज्ञान</option><option value="History">इतिहास</option><option value="Geography">भूगोल</option><option value="Economics">अर्थशास्त्र</option><option value="Physics">भौतिक विज्ञान</option><option value="Chemistry">रसायन विज्ञान</option><option value="Biology">जीव विज्ञान</option><option value="General">अन्य विषय</option></select><div id="customSubjectWrap" style="display:none"><label for="customSubject">अपने विषय का नाम लिखें</label><input id="customSubject" type="text" maxlength="70" placeholder="जैसे: कंप्यूटर, संस्कृत, कृषि विज्ञान"></div>
 <label>उत्तर की भाषा</label><select id="language"><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Hinglish">Hinglish</option></select>
 <label id="inputLabel">अपना सवाल लिखें</label><textarea id="question" placeholder="जैसे: 10 + 25 का उत्तर क्या है?"></textarea><div id="questionCountWrap" style="display:none;margin:10px 0"><label for="questionCountSelect">🧮 अभ्यास प्रश्न चुनें</label><select id="questionCountSelect"><option value="5">5 प्रश्न — जल्दी अभ्यास</option><option value="10" selected>10 प्रश्न — सामान्य अभ्यास</option><option value="20">20 प्रश्न — पूरा अभ्यास</option></select></div><div id="modeInfo" class="hint">AI शिक्षक आपके सवाल का आसान उत्तर देंगे।</div><div class="voice-controls"><button type="button" class="secondary" onclick="listenQuestion()" id="micBtn">🎤 बोलकर सवाल लिखें</button><button type="button" class="secondary" onclick="speakQuestion()">🔊 सवाल सुनें</button></div><div id="voiceStatus" class="hint" aria-live="polite"></div>
 <button class="primary" id="askBtn" onclick="getAnswer()">✨ AI से उत्तर प्राप्त करें</button></div>
@@ -514,7 +480,7 @@ let accountPanelOpened=false,studentLoggedIn=false;let practiceChapterChoices=[]
 function clearStudyData(){const q=document.getElementById("question"),answer=document.getElementById("answerCard"),result=document.getElementById("result"),status=document.getElementById("status"),voiceStatus=document.getElementById("voiceStatus");if(q)q.value="";if(answer)answer.style.display="none";if(result)result.innerHTML="";if(status)status.textContent="";if(voiceStatus)voiceStatus.textContent="";stopSpeech();clearTimer();selectedAnswers={};quizSubmitted=false;currentQuiz=[];retryQuestions=[];if(activeRecognition){try{activeRecognition.stop();}catch(e){}activeRecognition=null;}}
 function showPremiumNotice(){alert("प्रीमियम सदस्यता सुविधा जल्द उपलब्ध होगी।");}
 function setBottomTab(tab){document.querySelectorAll(".bottom-nav-item").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
-function hideMainPanels(){["studyCard","authCard","progressCard","answerCard","welcomeCard"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});}
+function hideMainPanels(){["studyCard","authCard","progressCard","answerCard","welcomeCard","publicDirectoryCard"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});}
 function showHome(){clearStudyData();accountPanelOpened=false;hideMainPanels();document.getElementById("homeDashboard").style.display="block";setBottomTab("home");window.scrollTo({top:0,behavior:"smooth"});}
 function openStudyMode(mode){if(!studentLoggedIn){showAccount();authNote("पढ़ाई शुरू करने के लिए पहले Login करें।");return;}hideMainPanels();document.getElementById("homeDashboard").style.display="none";document.getElementById("studyCard").style.display="block";isPracticeAttempt=false;setMode(mode);setBottomTab(mode==="question"||mode==="chapter"?"subjects":"tests");document.getElementById("studyCard").scrollIntoView({behavior:"smooth",block:"start"});}
 function showSubjectsPage(){if(!studentLoggedIn){showAccount();authNote("विषय पढ़ने के लिए पहले Login करें।");return;}openStudyMode("chapter");}
@@ -522,10 +488,61 @@ function showTestsPage(){if(!studentLoggedIn){showAccount();authNote("टेस�
 function showAccount(){clearStudyData();accountPanelOpened=true;hideMainPanels();const a=document.getElementById("authCard");a.classList.toggle("is-authenticated",!!studentLoggedIn);a.style.display=studentLoggedIn?"none":"block";const r=document.getElementById("registerBtn"),l=document.getElementById("loginBtn"),o=document.getElementById("logoutBtn");if(r)r.style.display=studentLoggedIn?"none":"block";if(l)l.style.display=studentLoggedIn?"none":"block";if(o)o.style.display="none";const st=document.getElementById("authStatus");if(st)st.textContent=studentLoggedIn?"✅ आपका अकाउंट लॉगिन है।\nलॉगआउट करने के लिए ऊपर ☰ मेन्यु खोलें।":"स्थिति: लॉगिन नहीं है — आगे बढ़ने के लिए अकाउंट बनाएँ या लॉगिन करें।";setBottomTab("profile");a.scrollIntoView({behavior:"smooth",block:"start"});}
 function showReportSection(id){if(!studentLoggedIn){showAccount();authNote("पढ़ाई और रिपोर्ट देखने के लिए पहले Login करें।");return;}clearStudyData();hideMainPanels();const card=document.getElementById("progressCard");renderProgress();card.style.display="block";card.querySelectorAll(".report-section").forEach(x=>x.classList.toggle("active",id==="reportOverview"||x.id===id));setBottomTab("reports");window.scrollTo({top:0,behavior:"instant"});}
 function toggleMenu(){const p=document.getElementById("menuPanel"),b=document.getElementById("menuToggle"),open=!p.classList.contains("open");p.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));b.textContent=open?"✕":"☰";}function closeMenu(){const p=document.getElementById("menuPanel"),b=document.getElementById("menuToggle");p.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="☰";}function chooseMode(mode){if(!studentLoggedIn){showAccount();authNote("पढ़ाई शुरू करने के लिए पहले Login करें।");return;}clearStudyData();isPracticeAttempt=false;setMode(mode);closeMenu();document.getElementById("studyCard").scrollIntoView({behavior:"smooth",block:"start"});}document.addEventListener("click",e=>{const p=document.getElementById("menuPanel"),b=document.getElementById("menuToggle");if(p&&b&&!p.contains(e.target)&&!b.contains(e.target))closeMenu();});
+const INDIA_EDUCATION_DIRECTORY={
+ boards:[
+ {state:"आंध्र प्रदेश",board:"Board of Secondary Education, Andhra Pradesh (BSEAP); Board of Intermediate Education, Andhra Pradesh (BIEAP)",url:"https://bse.ap.gov.in/"},
+ {state:"अरुणाचल प्रदेश",board:"Directorate of School Education / SCERT; कई सरकारी विद्यालयों में CBSE भी",url:"https://arunachalpradesh.gov.in/"},
+ {state:"असम",board:"Assam State School Education Board (ASSEB — पूर्व SEBA और AHSEC)",url:"https://site.sebaonline.org/"},
+ {state:"बिहार",board:"Bihar School Examination Board (BSEB)",url:"https://biharboardonline.bihar.gov.in/"},
+ {state:"छत्तीसगढ़",board:"Chhattisgarh Board of Secondary Education (CGBSE)",url:"https://cgbse.nic.in/"},
+ {state:"गोवा",board:"Goa Board of Secondary and Higher Secondary Education (GBSHSE)",url:"https://www.gbshse.in/"},
+ {state:"गुजरात",board:"Gujarat Secondary and Higher Secondary Education Board (GSEB)",url:"https://www.gseb.org/"},
+ {state:"हरियाणा",board:"Board of School Education Haryana (BSEH / HBSE), भिवानी",url:"https://bseh.org.in/home"},
+ {state:"हिमाचल प्रदेश",board:"Himachal Pradesh Board of School Education (HPBOSE)",url:"https://hpbose.org/"},
+ {state:"झारखंड",board:"Jharkhand Academic Council (JAC)",url:"https://jac.jharkhand.gov.in/jac/"},
+ {state:"कर्नाटक",board:"Karnataka School Examination and Assessment Board (KSEAB)",url:"https://kseab.karnataka.gov.in/english"},
+ {state:"केरल",board:"Kerala Board of Public Examinations (KBPE); Directorate of Higher Secondary Education (DHSE)",url:"https://www.dhsekerala.gov.in/"},
+ {state:"मध्य प्रदेश",board:"Board of Secondary Education, Madhya Pradesh (MPBSE)",url:"https://www.mpbse.nic.in/"},
+ {state:"महाराष्ट्र",board:"Maharashtra State Board of Secondary and Higher Secondary Education (MSBSHSE)",url:"https://mahahsscboard.in/"},
+ {state:"मणिपुर",board:"Board of Secondary Education, Manipur (BSEM); Council of Higher Secondary Education, Manipur (COHSEM)",url:"https://bsem.nic.in/"},
+ {state:"मेघालय",board:"Meghalaya Board of School Education (MBOSE)",url:"https://www.mbose.in/"},
+ {state:"मिजोरम",board:"Mizoram Board of School Education (MBSE)",url:"http://www.mbse-govt.in/"},
+ {state:"नागालैंड",board:"Nagaland Board of School Education (NBSE)",url:"https://nbsenl.edu.in/"},
+ {state:"ओडिशा",board:"Board of Secondary Education, Odisha (BSE Odisha); Council of Higher Secondary Education (CHSE)",url:"https://www.bseodisha.ac.in/"},
+ {state:"पंजाब",board:"Punjab School Education Board (PSEB)",url:"https://www.pseb.ac.in/"},
+ {state:"राजस्थान",board:"Board of Secondary Education, Rajasthan (RBSE / BSER), अजमेर",url:"https://rajeduboard.rajasthan.gov.in/"},
+ {state:"सिक्किम",board:"राज्य शिक्षा विभाग / SCERT; विद्यालय के अनुसार CBSE या अन्य मान्यता प्राप्त बोर्ड",url:"https://sikkim.gov.in/"},
+ {state:"तमिलनाडु",board:"Tamil Nadu State Board of School Examinations and Board of Higher Secondary Examinations",url:"https://www.dge.tn.gov.in/"},
+ {state:"तेलंगाना",board:"Board of Secondary Education, Telangana (BSE Telangana); Telangana State Board of Intermediate Education (TSBIE)",url:"https://bse.telangana.gov.in/"},
+ {state:"त्रिपुरा",board:"Tripura Board of Secondary Education (TBSE)",url:"https://tbse.tripura.gov.in/"},
+ {state:"उत्तर प्रदेश",board:"Board of High School and Intermediate Education, Uttar Pradesh (UPMSP)",url:"https://upmsp.edu.in/"},
+ {state:"उत्तराखंड",board:"Uttarakhand Board of School Education (UBSE)",url:"https://ubse.uk.gov.in/"},
+ {state:"पश्चिम बंगाल",board:"West Bengal Board of Secondary Education (WBBSE); West Bengal Council of Higher Secondary Education (WBCHSE)",url:"https://wbbse.wb.gov.in/"},
+ {state:"अंडमान और निकोबार द्वीपसमूह (UT)",board:"शिक्षा निदेशालय / स्थानीय शिक्षा व्यवस्था; CBSE-affiliated विद्यालय भी",url:"https://andaman.gov.in/"},
+ {state:"चंडीगढ़ (UT)",board:"शिक्षा विभाग, चंडीगढ़; सरकारी विद्यालयों में CBSE व्यवस्था",url:"https://chdeducation.gov.in/"},
+ {state:"दादरा और नगर हवेली तथा दमन और दीव (UT)",board:"UT शिक्षा विभाग; विद्यालय के अनुसार GSEB / CBSE affiliation",url:"https://ddd.gov.in/"},
+ {state:"दिल्ली (NCT)",board:"Central Board of Secondary Education (CBSE); Delhi Board of School Education (DBSE)",url:"https://education.delhi.gov.in/"},
+ {state:"जम्मू और कश्मीर (UT)",board:"Jammu and Kashmir Board of School Education (JKBOSE)",url:"https://jkbose.nic.in/"},
+ {state:"लद्दाख (UT)",board:"UT शिक्षा विभाग / SCERT; CBSE-affiliated विद्यालय भी",url:"https://ladakh.gov.in/"},
+ {state:"लक्षद्वीप (UT)",board:"शिक्षा विभाग; विद्यालय के अनुसार CBSE तथा केरल पाठ्यक्रम/परीक्षा व्यवस्था",url:"https://lakshadweep.gov.in/"},
+ {state:"पुडुचेरी (UT)",board:"शिक्षा विभाग, पुडुचेरी; विद्यालय के अनुसार तमिलनाडु / CBSE व्यवस्था",url:"https://py.gov.in/"},
+ {state:"राष्ट्रीय स्तर",board:"Central Board of Secondary Education (CBSE)",url:"https://www.cbse.gov.in/"},
+ {state:"राष्ट्रीय स्तर",board:"Council for the Indian School Certificate Examinations (CISCE — ICSE / ISC)",url:"https://cisce.org/"},
+ {state:"राष्ट्रीय स्तर",board:"National Institute of Open Schooling (NIOS)",url:"https://nios.ac.in/"}
+ ],
+ states:["आंध्र प्रदेश","अरुणाचल प्रदेश","असम","बिहार","छत्तीसगढ़","गोवा","गुजरात","हरियाणा","हिमाचल प्रदेश","झारखंड","कर्नाटक","केरल","मध्य प्रदेश","महाराष्ट्र","मणिपुर","मेघालय","मिजोरम","नागालैंड","ओडिशा","पंजाब","राजस्थान","सिक्किम","तमिलनाडु","तेलंगाना","त्रिपुरा","उत्तर प्रदेश","उत्तराखंड","पश्चिम बंगाल","अंडमान और निकोबार द्वीपसमूह","चंडीगढ़","दादरा और नगर हवेली तथा दमन और दीव","दिल्ली","जम्मू और कश्मीर","लद्दाख","लक्षद्वीप","पुडुचेरी"]
+};
+let activePublicDirectory="boards";
+function showPublicDirectory(kind){activePublicDirectory=kind;hideMainPanels();document.getElementById("homeDashboard").style.display="none";const card=document.getElementById("publicDirectoryCard");card.style.display="block";const title=document.getElementById("publicDirectoryTitle"),intro=document.getElementById("publicDirectoryIntro"),note=document.getElementById("publicDirectoryNote"),search=document.getElementById("directorySearch");if(kind==="boards"){title.textContent="🏫 भारत के स्कूल बोर्ड देखें";intro.textContent="CBSE, HBSE और राज्यों/केंद्र शासित प्रदेशों की शिक्षा बोर्ड जानकारी। यह सूची बिना लॉगिन उपलब्ध है।";note.textContent="ध्यान दें: कुछ केंद्र शासित प्रदेशों में अलग राज्य बोर्ड के बजाय शिक्षा विभाग/SCERT और CBSE या पड़ोसी राज्य की परीक्षा व्यवस्था लागू हो सकती है। अपने स्कूल की affiliation की पुष्टि स्कूल या संबंधित सरकारी बोर्ड से करें।";search.placeholder="राज्य या बोर्ड का नाम खोजें...";}else{title.textContent="🇮🇳 भारत के राज्य और केंद्र शासित प्रदेश";intro.textContent="AI Smart Study की जानकारी देखने के लिए भारत के सभी 28 राज्य और 8 केंद्र शासित प्रदेश। अकाउंट बनाना जरूरी नहीं।";note.textContent="AI Smart Study वेब ऐप इंटरनेट और समर्थित ब्राउज़र वाले स्थानों से खोला जा सकता है। वास्तविक उपयोग नेटवर्क, डिवाइस और स्थानीय उपलब्धता पर निर्भर करेगा।";search.placeholder="राज्य / केंद्र शासित प्रदेश खोजें...";}search.value="";filterPublicDirectory();setBottomTab("home");document.body.classList.remove("home-fixed","view-study","view-report","view-profile");window.scrollTo(0,0);}
+function filterPublicDirectory(){const box=document.getElementById("publicDirectoryList");if(!box)return;const q=(document.getElementById("directorySearch")?.value||"").trim().toLowerCase();let items=activePublicDirectory==="boards"?INDIA_EDUCATION_DIRECTORY.boards.map(x=>({title:x.state,detail:x.board,url:x.url})):INDIA_EDUCATION_DIRECTORY.states.map(x=>({title:x,detail:"AI Smart Study की सार्वजनिक जानकारी उपलब्ध। पढ़ाई शुरू करने या व्यक्तिगत रिपोर्ट सेव करने के लिए लॉगिन आवश्यक होगा।",url:""}));items=items.filter(x=>(x.title+" "+x.detail).toLowerCase().includes(q));box.innerHTML=items.map(x=>'<div class="public-directory-item"><b>'+escapeHTML(x.title)+'</b><small>'+escapeHTML(x.detail)+'</small>'+(x.url?'<a href="'+escapeHTML(x.url)+'" target="_blank" rel="noopener">आधिकारिक वेबसाइट ↗</a>':'')+'</div>').join("")||'<p class="hint">कोई परिणाम नहीं मिला। दूसरा नाम लिखकर खोजें।</p>';}
+function closePublicDirectory(){document.getElementById("publicDirectoryCard").style.display="none";showHome();}
+
 const API_URL="https://rhahfromeeouetxlvmom.supabase.co/functions/v1/smart-service";
 let currentMode="question",currentQuiz=[],quizMeta={},retryQuestions=[],selectedAnswers={},quizSubmitted=false,timerId=null,secondsLeft=300;
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function setMode(mode){currentMode=mode;["question","chapter","mcq","daily","board"].forEach(m=>{const b=document.getElementById(m+"Mode");if(b)b.className="menu-item"+(m===mode?" active":"");});const lab=document.getElementById("inputLabel"),q=document.getElementById("question"),info=document.getElementById("modeInfo"),hint=document.getElementById("selectedModeHint");if(hint)hint.textContent="चुना गया मोड: "+({question:"✨ सवाल पूछें",chapter:"📖 अध्याय समझें",mcq:"🎯 स्मार्ट MCQ अभ्यास",daily:"⏱️ Daily Test",board:"📝 बोर्ड प्रश्न"}[mode]||mode);const countWrap=document.getElementById("questionCountWrap");if(countWrap)countWrap.style.display=mode==="mcq"?"block":"none";if(mode==="chapter"){lab.textContent="अध्याय का नाम लिखें";q.placeholder="उदाहरण: प्रकाश - परावर्तन तथा अपवर्तन";info.textContent="पूरा अध्याय सरल भाषा में समझें, उदाहरण और मुख्य बिंदुओं सहित।";}else if(mode==="mcq"){lab.textContent="अध्याय / टॉपिक का नाम";q.placeholder="उदाहरण: विद्युत, प्रकाश, त्रिकोणमिति";info.textContent="चुने गए प्रश्नों की संख्या के अनुसार मिश्रित स्तर के प्रश्न, उत्तर व व्याख्या सहित।";}else if(mode==="daily"){lab.textContent="अध्याय / टॉपिक का नाम";q.placeholder="उदाहरण: विज्ञान के अध्याय  बिजली";info.textContent="5 प्रश्नों का टाइम टेस्ट। समय: 5 मिनट।";}else if(mode==="board"){lab.textContent="अध्याय या विषय का नाम";q.placeholder="उदाहरण: भारत में राष्ट्रवाद";info.textContent="महत्वपूर्ण बोर्ड/परीक्षा प्रश्न उत्तर सहित।";}else{lab.textContent="अपना सवाल लिखें";q.placeholder="जैसे: 10 + 25 का उत्तर क्या है?";info.textContent="AI शिक्षक आपके सवाल का आसान उत्तर देंगे।";}}
+function toggleCustomSubject(){const isOther=document.getElementById("subject")?.value==="General";const wrap=document.getElementById("customSubjectWrap");if(wrap)wrap.style.display=isOther?"block":"none";if(!isOther&&document.getElementById("customSubject"))document.getElementById("customSubject").value="";}
+function getSelectedSubject(){const selected=document.getElementById("subject")?.value||"Science";if(selected==="General"){const custom=document.getElementById("customSubject")?.value.trim()||"";return custom;}return selected;}
+function setMode(mode){currentMode=mode;const studyTitle=document.querySelector("#studyCard h2");if(studyTitle)studyTitle.textContent=(mode==="mcq"||mode==="daily"||mode==="board")?"🎯 अपना टेस्ट चुनें":"📚 अपनी पढ़ाई चुनें";["question","chapter","mcq","daily","board"].forEach(m=>{const b=document.getElementById(m+"Mode");if(b)b.className="menu-item"+(m===mode?" active":"");});const lab=document.getElementById("inputLabel"),q=document.getElementById("question"),info=document.getElementById("modeInfo"),hint=document.getElementById("selectedModeHint");if(hint)hint.textContent="चुना गया मोड: "+({question:"✨ सवाल पूछें",chapter:"📖 अध्याय समझें",mcq:"🎯 स्मार्ट MCQ अभ्यास",daily:"⏱️ Daily Test",board:"📝 बोर्ड प्रश्न"}[mode]||mode);const countWrap=document.getElementById("questionCountWrap");if(countWrap)countWrap.style.display=mode==="mcq"?"block":"none";if(mode==="chapter"){lab.textContent="अध्याय का नाम लिखें";q.placeholder="उदाहरण: प्रकाश - परावर्तन तथा अपवर्तन";info.textContent="पूरा अध्याय सरल भाषा में समझें, उदाहरण और मुख्य बिंदुओं सहित।";}else if(mode==="mcq"){lab.textContent="अध्याय / टॉपिक का नाम";q.placeholder="उदाहरण: विद्युत, प्रकाश, त्रिकोणमिति";info.textContent="चुने गए प्रश्नों की संख्या के अनुसार मिश्रित स्तर के प्रश्न, उत्तर व व्याख्या सहित।";}else if(mode==="daily"){lab.textContent="अध्याय / टॉपिक का नाम";q.placeholder="उदाहरण: विज्ञान के अध्याय  बिजली";info.textContent="5 प्रश्नों का टाइम टेस्ट। समय: 5 मिनट।";}else if(mode==="board"){lab.textContent="अध्याय या विषय का नाम";q.placeholder="उदाहरण: भारत में राष्ट्रवाद";info.textContent="महत्वपूर्ण बोर्ड/परीक्षा प्रश्न उत्तर सहित।";}else{lab.textContent="अपना सवाल लिखें";q.placeholder="जैसे: 10 + 25 का उत्तर क्या है?";info.textContent="AI शिक्षक आपके सवाल का आसान उत्तर देंगे।";}}
 function showMessage(msg,err=false){document.getElementById("answerCard").style.display="block";document.getElementById("status").textContent="";document.getElementById("result").innerHTML='<p class="'+(err?"error":"")+'">'+escapeHTML(msg)+'</p>';}
 function getProgress(){try{const v=JSON.parse(localStorage.getItem("aiSmartStudyProgressV1")||"[]");if(!Array.isArray(v))return [];const oldPractice=v.filter(x=>x&&(x.testType==="retry"||x.testType==="practice"||x.isPractice===true));if(oldPractice.length){let p=JSON.parse(localStorage.getItem("aiSmartStudyPracticeV1")||"[]");if(!Array.isArray(p))p=[];const seen=new Set(p.map(progressFingerprint));oldPractice.forEach(x=>{if(!seen.has(progressFingerprint(x)))p.push({...x,isPractice:true});});localStorage.setItem("aiSmartStudyPracticeV1",JSON.stringify(p));localStorage.setItem("aiSmartStudyProgressV1",JSON.stringify(v.filter(x=>!oldPractice.includes(x))));return v.filter(x=>!oldPractice.includes(x));}return v;}catch(e){return [];} }
 function getPracticeProgress(){try{const p=JSON.parse(localStorage.getItem("aiSmartStudyPracticeV1")||"[]");return Array.isArray(p)?p:[];}catch(e){return [];}}
@@ -533,7 +550,7 @@ function savePracticeProgress(rec){try{let p=getPracticeProgress();p.push({...re
 function recentQuestions(){try{return JSON.parse(localStorage.getItem("aiSmartStudyRecentQuestionsV1")||"[]");}catch(e){return [];} }
 function rememberQuestions(list){let old=recentQuestions();list.forEach(q=>{if(q?.question)old.push(String(q.question).slice(0,220));});old=[...new Set(old)].slice(-80);try{localStorage.setItem("aiSmartStudyRecentQuestionsV1",JSON.stringify(old));}catch(e){}}
 async function callAI(question,className,subject,language,taskType="question",questionCount=0,avoidQuestions=[]){const resp=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({className,subject,language,question,taskType,questionCount,avoidQuestions})});let data;try{data=await resp.json();}catch(e){throw new Error("AI सर्वर से सही जवाब नहीं मिला।");}if(!resp.ok||!data.success)throw new Error(data.error||"AI उत्तर प्राप्त नहीं हुआ।");return data;}
-async function getAnswer(){if(!studentLoggedIn){showAccount();authNote("AI पढ़ाई उपयोग करने के लिए पहले Login करें।");return;}const cls=document.getElementById("className").value,sub=document.getElementById("subject").value,lang=document.getElementById("language").value,topic=document.getElementById("question").value.trim();if(!topic){showMessage("कृपया सवाल या अध्याय का नाम लिखें।",true);return;}const btn=document.getElementById("askBtn");btn.disabled=true;btn.textContent="कृपया प्रतीक्षा करें...";document.getElementById("answerCard").style.display="block";document.getElementById("status").textContent="🤖 AI शिक्षक उत्तर तैयार कर रहे हैं...";document.getElementById("result").innerHTML="";
+async function getAnswer(){if(!studentLoggedIn){showAccount();authNote("AI पढ़ाई उपयोग करने के लिए पहले Login करें।");return;}const cls=document.getElementById("className").value,sub=getSelectedSubject(),lang=document.getElementById("language").value,topic=document.getElementById("question").value.trim();if(!sub){showMessage("कृपया अन्य विषय का नाम लिखें।",true);document.getElementById("customSubject")?.focus();return;}if(!topic){showMessage("कृपया सवाल या अध्याय का नाम लिखें।",true);return;}const btn=document.getElementById("askBtn");btn.disabled=true;btn.textContent="कृपया प्रतीक्षा करें...";document.getElementById("answerCard").style.display="block";document.getElementById("status").textContent="🤖 AI शिक्षक उत्तर तैयार कर रहे हैं...";document.getElementById("result").innerHTML="";
 try{let task="question",prompt=topic,count=0;if(currentMode==="chapter"){task="chapter";prompt="इस अध्याय को कक्षा "+cls+" के विद्यार्थी के लिए समझाइए: "+topic;}else if(currentMode==="board"){task="board";prompt="इस विषय से परीक्षा/बोर्ड के महत्वपूर्ण प्रश्न और उत्तर, तैयारी टिप्स सहित दें: "+topic;}else if(currentMode==="mcq"||currentMode==="daily"){task="mcq";count=currentMode==="daily"?5:Number(document.getElementById("questionCountSelect")?.value||10);prompt="इस अध्याय/टॉपिक पर बहुविकल्पीय प्रश्न बनाइए: "+topic+". ठीक "+count+" प्रश्न बनाएं। प्रत्येक में A, B, C, D विकल्प, correctAnswer में अक्षर, और explanation हो। "+(count>=10?"आसान, मध्यम और कठिन स्तर के मिश्रित प्रश्न बनाएं।":"5 प्रश्न बनाएं, स्तर मिश्रित रखें.");}
 const gradeGuide=Number(cls)<=5?"\n\nकक्षा 1-5 के लिए नियम: बच्चे के स्तर की बहुत सरल भाषा में उत्तर दें, 2-5 छोटे वाक्य पर्याप्त रखें; जहाँ उपयोगी हो छोटे उदाहरण/गिनती/इमोजी दें; अनावश्यक सूत्र, टेबल, भारी शब्द या लंबी भूमिका न दें।":Number(cls)<=8?"\n\nकक्षा 6-8 के लिए नियम: सरल भाषा में समझाएँ, एक-दो रोज़मर्रा के उदाहरण दें, और छोटे चरणों में उत्तर दें; अनावश्यक लंबाई व कठिन शब्दों से बचें।":"\n\nकक्षा 9-12 के लिए नियम: विषय के स्तर के अनुसार विस्तार दें; परिभाषा/अवधारणा, आवश्यक सूत्र, चरण-दर-चरण समाधान और उदाहरण दें; उत्तर सुव्यवस्थित रखें।";prompt+=gradeGuide;const data=await callAI(prompt,cls,sub,lang,task,count,(task==="mcq"?recentQuestions():[]));document.getElementById("status").textContent="";if(task==="mcq"){if(!Array.isArray(data.quiz)||data.quiz.length!==count)throw new Error("सवालों की संख्या सही नहीं आई। कृपया फिर प्रयास करें।");currentQuiz=data.quiz;quizMeta={className:cls,subject:sub,chapter:topic,mode:currentMode};retryQuestions=[];showQuiz(currentQuiz,count===5);}else{document.getElementById("result").innerHTML='<div class="answer-text" id="aiAnswerText">'+escapeHTML(data.answer||"उत्तर उपलब्ध नहीं है।")+'</div><div class="voice-controls"><button type="button" class="secondary" onclick="speakAnswer()" id="speakAnswerBtn">🔊 उत्तर सुनें</button><button type="button" class="secondary" onclick="pauseSpeech()">⏸️ रोकें / जारी करें</button><button type="button" class="secondary" onclick="stopSpeech()">⏹️ बंद करें</button></div>';}}
 catch(e){showMessage("समस्या: "+e.message,true);}finally{btn.disabled=false;btn.textContent="✨ AI से उत्तर प्राप्त करें";}}
@@ -576,7 +593,7 @@ function practiceChapterByIndex(index){const chosen=practiceChapterChoices[index
 function startPracticeChapter(chosen){isPracticeAttempt=true;if(!studentLoggedIn){showAccount();authNote("अभ्यास शुरू करने के लिए पहले Login करें।");return;}document.getElementById("className").value=String(chosen.className||10);document.getElementById("subject").value=chosen.subject;document.getElementById("question").value=chosen.chapter;setMode("mcq");document.getElementById("progressCard").style.display="none";document.getElementById("studyCard").style.display="block";document.getElementById("studyCard").scrollIntoView({behavior:"smooth",block:"start"});document.getElementById("selectedModeHint").textContent="🎯 अभ्यास के लिए चुना अध्याय: "+chosen.chapter+" (कक्षा "+chosen.className+", "+chosen.subject+")";}
 function startWeakPractice(){if(!studentLoggedIn){showAccount();authNote("अभ्यास शुरू करने के लिए पहले Login करें।");return;}let h=getProgress(),chapters={};h.forEach(r=>{let sub=r.subject||"अन्य",ch=r.chapter||"अध्याय का नाम नहीं",cl=String(r.className||10),k=cl+"|||"+sub+"|||"+ch;if(!chapters[k])chapters[k]={subject:sub,chapter:ch,className:cl,total:0,correct:0};chapters[k].total+=Number(r.total||0);chapters[k].correct+=Number(r.correct||0);});let chosen=Object.values(chapters).filter(c=>c.total>=3&&c.correct/c.total<.6).sort((a,b)=>a.correct/Math.max(a.total,1)-b.correct/Math.max(b.total,1))[0]||Object.values(chapters).sort((a,b)=>a.correct/Math.max(a.total,1)-b.correct/Math.max(b.total,1))[0];if(!chosen){authNote("अभी अभ्यास के लिए टेस्ट रिकॉर्ड उपलब्ध नहीं है। पहले MCQ टेस्ट दें।");return;}startPracticeChapter(chosen);}
 
-async function getStudyAdvice(){let h=getProgress();if(!h.length){document.getElementById("adviceResult").textContent="पहले एक MCQ टेस्ट दें, फिर रिपोर्ट बनाएं।";return;}let b=document.getElementById("adviceBtn"),o=document.getElementById("adviceResult");b.disabled=true;b.textContent="AI रिपोर्ट बना रहा है...";o.textContent="कृपया प्रतीक्षा करें...";let total=h.reduce((a,x)=>a+Number(x.total||0),0),correct=h.reduce((a,x)=>a+Number(x.correct||0),0),summary=h.map(x=>`विषय ${x.subject}; अध्याय ${x.chapter}; प्रश्न ${x.total}; सही ${x.correct}; गलत ${x.wrong}; स्कोर ${x.percentage}%`).join("\n");let prompt=`आप अनुभवी शिक्षक हैं। विद्यार्थी की रिपोर्ट के आधार पर हिंदी में प्रोत्साहक, स्पष्ट सलाह दें: अच्छी बातें, कमजोर विषय/अध्याय, अगले 7 दिनों की पढ़ाई योजना, रोज कितने सवाल। कुल टेस्ट ${h.length}, प्रश्न ${total}, सही ${correct}, औसत ${Math.round(correct/Math.max(total,1)*100)}%. रिकॉर्ड:\n${summary}\nकेवल दिए डेटा से निष्कर्ष निकालें; तथ्य न गढ़ें।`;try{let d=await callAI(prompt,document.getElementById("className").value,document.getElementById("subject").value,document.getElementById("language").value,"question",0,[]);o.textContent=d.answer||"AI सुझाव उपलब्ध नहीं हैं।";}catch(e){o.textContent="AI रिपोर्ट नहीं बन पाई: "+e.message;}finally{b.disabled=false;b.textContent="✨ मेरी AI स्टडी रिपोर्ट बनाएँ";}}
+async function getStudyAdvice(){let h=getProgress();if(!h.length){document.getElementById("adviceResult").textContent="पहले एक MCQ टेस्ट दें, फिर रिपोर्ट बनाएं।";return;}let b=document.getElementById("adviceBtn"),o=document.getElementById("adviceResult");b.disabled=true;b.textContent="AI रिपोर्ट बना रहा है...";o.textContent="कृपया प्रतीक्षा करें...";let total=h.reduce((a,x)=>a+Number(x.total||0),0),correct=h.reduce((a,x)=>a+Number(x.correct||0),0),summary=h.map(x=>`विषय ${x.subject}; अध्याय ${x.chapter}; प्रश्न ${x.total}; सही ${x.correct}; गलत ${x.wrong}; स्कोर ${x.percentage}%`).join("\n");let prompt=`आप अनुभवी शिक्षक हैं। विद्यार्थी की रिपोर्ट के आधार पर हिंदी में प्रोत्साहक, स्पष्ट सलाह दें: अच्छी बातें, कमजोर विषय/अध्याय, अगले 7 दिनों की पढ़ाई योजना, रोज कितने सवाल। कुल टेस्ट ${h.length}, प्रश्न ${total}, सही ${correct}, औसत ${Math.round(correct/Math.max(total,1)*100)}%. रिकॉर्ड:\n${summary}\nकेवल दिए डेटा से निष्कर्ष निकालें; तथ्य न गढ़ें।`;try{let d=await callAI(prompt,document.getElementById("className").value,(getSelectedSubject()||"Science"),document.getElementById("language").value,"question",0,[]);o.textContent=d.answer||"AI सुझाव उपलब्ध नहीं हैं।";}catch(e){o.textContent="AI रिपोर्ट नहीं बन पाई: "+e.message;}finally{b.disabled=false;b.textContent="✨ मेरी AI स्टडी रिपोर्ट बनाएँ";}}
 function clearProgress(){if(!confirm("क्या आप पूरी प्रगति रिपोर्ट मिटाना चाहते हैं?"))return;try{localStorage.removeItem("aiSmartStudyProgressV1");document.getElementById("adviceResult").textContent="";renderProgress();}catch(e){alert("रिपोर्ट नहीं मिट सकी।");}}
 
 // Voice accessibility: browser speech and dictation (where supported)
@@ -592,7 +609,7 @@ function stopSpeech(){if(window.speechSynthesis)window.speechSynthesis.cancel();
 function listenQuestion(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setVoiceStatus("आपके ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं। Chrome में प्रयास करें या टाइप करें।");return;}if(activeRecognition){try{activeRecognition.stop();}catch(e){}activeRecognition=null;}const r=new SR();activeRecognition=r;r.lang=voiceLang();r.interimResults=false;r.continuous=false;r.onstart=()=>setVoiceStatus("🎤 सुन रहा हूँ—अब अपना सवाल बोलें...");r.onresult=e=>{const heard=e.results[0][0].transcript;const q=document.getElementById("question");q.value=(q.value.trim()?q.value.trim()+" ":"")+heard;setVoiceStatus("आपका सवाल लिख दिया गया: "+heard);};r.onerror=e=>setVoiceStatus("माइक समस्या: "+(e.error||"अनुमति दें और दोबारा प्रयास करें"));r.onend=()=>{activeRecognition=null;};try{r.start();}catch(e){setVoiceStatus("माइक्रोफोन शुरू नहीं हुआ। दोबारा दबाएँ।");}}
 const _renderProgressForHome=renderProgress;
 renderProgress=function(){_renderProgressForHome();try{const rows=getProgress(),tests=rows.length,questions=rows.reduce((n,r)=>n+Number(r.total||0),0),correct=rows.reduce((n,r)=>n+Number(r.correct||0),0);const t=document.getElementById("homeTestCount"),a=document.getElementById("homeAverage");if(t)t.textContent=tests;if(a)a.textContent=(questions?Math.round(correct/questions*100):0)+"%";}catch(e){}};
-document.addEventListener("DOMContentLoaded",()=>{renderProgress();const sc=document.getElementById("subject");const out=document.getElementById("homeSubjectCount");if(sc&&out)out.textContent=sc.options.length;});
+document.addEventListener("DOMContentLoaded",()=>{renderProgress();toggleCustomSubject();const sc=document.getElementById("subject");const out=document.getElementById("homeSubjectCount");if(sc&&out)out.textContent=sc.options.length;});
 
 /* ===== SUPABASE ACCOUNT + CLOUD PROGRESS SYNC ===== */
 const AUTH_SUPABASE_URL="https://rhahfromeeouetxlvmom.supabase.co";
@@ -705,70 +722,5 @@ const __finalStudy=openStudyMode;openStudyMode=function(mode){__finalStudy(mode)
 const __finalAnswer=getAnswer;getAnswer=async function(){document.body.classList.remove('has-answer');await __finalAnswer();if(document.getElementById('answerCard').style.display!=='none'){document.body.classList.add('view-study','has-answer');}};
 const __finalQuiz=showQuiz;showQuiz=function(q,d){__finalQuiz(q,d);document.body.classList.add('view-study','has-answer');document.body.classList.remove('view-report','view-profile','home-fixed');const a=document.getElementById('answerCard');a.style.display='block';a.scrollTop=0;};
 const __finalHome=showHome;showHome=function(){document.body.classList.remove('view-report','view-profile','view-study','has-answer');document.getElementById('studentProfileCard').style.display='none';__finalHome();};
-
-
-/* Keep the colorful home performance panel synchronized with the existing report totals. */
-function refreshHomePerformancePanel(){try{const h=typeof getProgress==='function'?getProgress():[];const total=h.reduce((a,x)=>a+Number(x.total||0),0);const correct=h.reduce((a,x)=>a+Number(x.correct||0),0);const pct=total?Math.round(correct/total*100):0;const v=document.getElementById('homePerformanceValue'),b=document.getElementById('homePerformanceBar');if(v)v.textContent=pct+'%';if(b)b.style.width=pct+'%';}catch(e){}}
-const __homePerfRender=renderProgress;renderProgress=function(){__homePerfRender();refreshHomePerformancePanel();};
-document.addEventListener('DOMContentLoaded',refreshHomePerformancePanel);
-
-
-
-/* ===== FINAL AUTH / PROFILE SEPARATION ===== */
-(function(){
- const body=document.body;
- const $=id=>document.getElementById(id);
- function hideAll(){['homeDashboard','welcomeCard','authCard','studentProfileCard','studyCard','progressCard','answerCard'].forEach(id=>{const e=$(id);if(e)e.style.display='none';});}
- function authGate(tab,message){
-  clearStudyData();hideAll();body.classList.remove('home-fixed','view-profile','view-report','view-study','has-answer');body.classList.add('view-auth');
-  const a=$('authCard');if(a){a.classList.remove('is-authenticated');a.style.display='block';}
-  const r=$('registerBtn'),l=$('loginBtn'),o=$('logoutBtn');if(r)r.style.display='block';if(l)l.style.display='block';if(o)o.style.display='none';
-  const hint=a?.querySelector('p.hint');if(hint)hint.textContent='पढ़ाई, टेस्ट और रिपोर्ट का उपयोग करने के लिए अपना अकाउंट बनाएँ या लॉगिन करें।';
-  const status=$('authStatus');if(status)status.textContent='';
-  if(message)authNote(message);
-  setBottomTab(tab||'profile');window.scrollTo(0,0);
- }
- window.openStudentProfileEditor=function(){
-  const editor=$('studentProfileEditor');if(editor)editor.style.display='block';
-  const btn=$('editStudentProfileBtn');if(btn)btn.style.display='none';
-  loadStudentProfile();
-  setTimeout(()=>editor?.scrollIntoView({behavior:'smooth',block:'start'}),50);
- };
- window.closeStudentProfileEditor=function(){const e=$('studentProfileEditor');if(e)e.style.display='none';const b=$('editStudentProfileBtn');if(b)b.style.display='block';renderStudentProfileSummary();};
- window.renderStudentProfileSummary=function(){
-  const p=currentStudentProfile(),box=$('studentProfileSummary');if(!box)return;
-  const photo=p.photo?`<img class="profile-summary-photo" src="${p.photo}" alt="विद्यार्थी फोटो">`:'<div class="profile-summary-photo profile-summary-placeholder">🎓</div>';
-  const fields=[['विद्यार्थी का नाम',p.name],['पिता का नाम',p.father],['स्कूल',p.school],['कक्षा',p.className?('कक्षा '+p.className):''],['रोल नंबर',p.roll],['सेक्शन',p.section]].filter(x=>x[1]);
-  box.innerHTML=`<div class="profile-summary-head">${photo}<div><h3>${p.name?escapeHTML(p.name):'विद्यार्थी का नाम'}</h3><p>${p.className?'कक्षा '+escapeHTML(p.className):'अपनी विद्यार्थी जानकारी जोड़ें'}</p></div></div><div class="profile-summary-grid">${fields.length?fields.map(([k,v])=>`<div><small>${k}</small><b>${escapeHTML(String(v))}</b></div>`).join(''):'<p class="hint">अभी प्रोफाइल जानकारी सेव नहीं है। नीचे प्रोफाइल एडिट करें पर क्लिक करके जानकारी भरें।</p>'}</div>`;
- };
- const oldLoad=loadStudentProfile;loadStudentProfile=function(){oldLoad();renderStudentProfileSummary();};
- const oldSave=saveStudentProfile;saveStudentProfile=function(){oldSave();const msg=$('profileSaveStatus')?.textContent||'';if(msg.includes('सेव हो गई')){renderStudentProfileSummary();closeStudentProfileEditor();}};
- const oldPhoto=saveCroppedStudentPhoto; if(typeof oldPhoto==='function')saveCroppedStudentPhoto=function(){oldPhoto();setTimeout(renderStudentProfileSummary,100);};
- showAccount=function(){if(studentLoggedIn){showStudentProfile();return;}authGate('profile');};
- showSubjectsPage=function(){if(!studentLoggedIn){authGate('subjects','विषय पढ़ने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}openStudyMode('chapter');};
- showTestsPage=function(){if(!studentLoggedIn){authGate('tests','टेस्ट देने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}openStudyMode('mcq');};
- const oldReport=showReportSection;showReportSection=function(id){if(!studentLoggedIn){authGate('reports','रिपोर्ट देखने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}oldReport(id);body.classList.remove('view-auth','view-profile','view-study','has-answer','home-fixed');body.classList.add('view-report');['homeDashboard','welcomeCard','authCard','studentProfileCard','studyCard','answerCard'].forEach(k=>{const e=$(k);if(e)e.style.display='none';});if($('progressCard'))$('progressCard').style.display='block';setBottomTab('reports');window.scrollTo(0,0);};
- const oldProfile=showStudentProfile;showStudentProfile=function(){if(!studentLoggedIn){authGate('profile','प्रोफाइल देखने के लिए पहले लॉगिन करें या नया अकाउंट बनाएँ।');return;}oldProfile();body.classList.remove('view-auth','view-report','view-study','has-answer','home-fixed');body.classList.add('view-profile');['homeDashboard','welcomeCard','authCard','studyCard','progressCard','answerCard'].forEach(k=>{const e=$(k);if(e)e.style.display='none';});$('studentProfileCard').style.display='block';const ed=$('studentProfileEditor');if(ed)ed.style.display='none';const eb=$('editStudentProfileBtn');if(eb)eb.style.display='block';loadStudentProfile();renderStudentProfileSummary();setBottomTab('profile');window.scrollTo(0,0);};
- const oldHome=showHome;showHome=function(){body.classList.remove('view-auth','view-profile','view-report','view-study','has-answer');oldHome();};
- const oldUpdate=updateAuthUI;updateAuthUI=function(user){oldUpdate(user);if(user){body.classList.remove('view-auth');if(body.classList.contains('view-profile'))showStudentProfile();}else{body.classList.remove('view-profile');}};
- // Keep auth card and profile card mutually exclusive regardless of legacy CSS rules.
- const style=document.createElement('style');style.textContent=`
- body.view-auth #homeDashboard,body.view-auth .welcome-card,body.view-auth #studentProfileCard,body.view-auth #studyCard,body.view-auth #progressCard,body.view-auth #answerCard{display:none!important}
- body.view-auth #authCard{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;margin:8px 0 78px!important}
- body.view-auth .bottom-nav{position:fixed!important}
- body.view-profile #authCard,body.view-profile #homeDashboard,body.view-profile .welcome-card,body.view-profile #studyCard,body.view-profile #progressCard,body.view-profile #answerCard{display:none!important}
- body.view-profile #studentProfileCard{display:block!important}
- #studentProfileEditor{margin-top:14px;border-top:1px solid #394050;padding-top:12px}
- .student-profile-summary{margin:14px 0}
- .profile-summary-head{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #34415b;border-radius:16px;background:linear-gradient(135deg,#101d3c,#152c58)}
- .profile-summary-photo{width:82px;height:82px;flex:0 0 82px;border-radius:50%;object-fit:cover;border:3px solid #ffb52d;background:#222;display:grid;place-items:center}
- .profile-summary-placeholder{font-size:38px;text-align:center;align-content:center}
- .profile-summary-head h3{margin:0 0 5px;font-size:20px;color:#fff}.profile-summary-head p{margin:0;color:#d5e1ff;font-size:13px}
- .profile-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
- .profile-summary-grid>div{background:#171b25;border:1px solid #343b4b;border-radius:10px;padding:9px;min-width:0}
- .profile-summary-grid small{display:block;color:#aeb9cf;font-size:11px}.profile-summary-grid b{display:block;color:#fff;font-size:14px;overflow-wrap:anywhere}
- @media(max-width:380px){.profile-summary-grid{grid-template-columns:1fr}}
- `;document.head.appendChild(style);
-})();
 
 </script></body></html>
