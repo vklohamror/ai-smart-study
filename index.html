@@ -490,15 +490,15 @@ body.view-profile #studentProfileCard .profile-grid{grid-template-columns:repeat
   <section id="profileViewMode">
    <div class="profile-view-cover"><div class="profile-hero-photo"><img id="profileHeroPhoto" alt="विद्यार्थी की प्रोफाइल फोटो"><span id="profileHeroFallback">🎓</span></div></div>
    <div class="profile-view-name" id="profileViewName">विद्यार्थी का नाम</div>
-   <div class="profile-view-about"><span>About</span><b id="profileViewAbout">अपना परिचय जोड़ें</b></div>
+   <div class="profile-view-about" id="profileViewAboutRow" style="display:none"><b id="profileViewAbout"></b></div>
    <div class="profile-view-username"><span>@</span><div><small>Username</small><b id="profileViewUsername">यूज़रनेम जोड़ें</b></div></div>
    <div class="profile-view-details" id="profileViewDetails"></div>
    <button type="button" class="primary profile-edit-main" onclick="enterStudentProfileEdit()">✏️ Edit Profile / प्रोफाइल एडिट करें</button>
   </section>
   <section id="profileEditMode" style="display:none">
-   <div class="profile-edit-photo-wrap"><div class="profile-hero-photo"><img id="profileEditPhoto" alt="प्रोफाइल फोटो"><span id="profileEditFallback">🎓</span></div><button type="button" class="profile-camera" onclick="document.getElementById('studentPhoto').click()" aria-label="फोटो बदलें">📷</button></div>
+   <div class="profile-edit-photo-wrap"><div class="profile-hero-photo"><img id="profileEditPhoto" alt="प्रोफाइल फोटो"><span id="profileEditFallback">🎓</span></div><button type="button" class="profile-camera" onclick="document.getElementById('studentPhoto').click()" aria-label="फोटो बदलें"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
    <p class="profile-edit-tip">फोटो बदलने के लिए कैमरा आइकन दबाएँ। हर जानकारी के सामने पेंसिल दबाकर बदलाव करें।</p>
-   <div class="profile-edit-section"><h3>Intro / परिचय</h3><div id="profileEditRows"></div></div>
+   <div class="profile-edit-section"><div id="profileEditRows"></div></div>
    <button type="button" class="primary profile-edit-main" onclick="finishStudentProfileEdit()">✓ बदलाव सेव करें</button>
    <button type="button" class="secondary profile-cancel-main" onclick="cancelStudentProfileEdit()">रद्द करें</button>
   </section>
@@ -803,22 +803,22 @@ const __finalHome=showHome;showHome=function(){document.body.classList.remove('v
  function profile(){return currentStudentProfile();}
  function photo(data){const im=$('profileHeroPhoto'),fb=$('profileHeroFallback'),im2=$('profileEditPhoto'),fb2=$('profileEditFallback');[ [im,fb],[im2,fb2] ].forEach(([i,f])=>{if(data){i.src=data;i.style.display='block';f.style.display='none';}else{i.removeAttribute('src');i.style.display='none';f.style.display='grid';}});}
  function displayValue(f,p){if(f.key==='className')return p.className?'कक्षा '+p.className:'';return p[f.key]||'';}
- window.renderModernStudentProfile=function(){const p=profile();$('profileViewName').textContent=p.name||'विद्यार्थी का नाम';$('profileViewAbout').textContent=p.about||'अपना परिचय जोड़ें';$('profileViewUsername').textContent=p.username?'@'+p.username:'यूज़रनेम जोड़ें';photo(p.photo||'');const box=$('profileViewDetails');const icons={father:'♙',school:'⌂',className:'▤',roll:'№',section:'▦',phone:'☎',links:'↗'};box.innerHTML=fields.filter(f=>!['name','about','username'].includes(f.key)).map(f=>{const v=displayValue(f,p);return `<div class="profile-detail-row"><span class="profile-detail-icon">${icons[f.key]||'•'}</span><div class="profile-detail-copy"><small>${f.label}</small><b>${v?escapeHTML(v):'अभी नहीं जोड़ा गया'}</b></div></div>`;}).join('');};
+ window.renderModernStudentProfile=function(){const p=profile();$('profileViewName').textContent=p.name||'विद्यार्थी का नाम';$('profileViewAbout').textContent=p.about||'';$('profileViewAboutRow').style.display=p.about?'flex':'none';$('profileViewUsername').textContent=p.username?'@'+p.username:'यूज़रनेम जोड़ें';photo(p.photo||'');const box=$('profileViewDetails');const icons={father:'♙',school:'⌂',className:'▤',roll:'',section:'▦',phone:'☎',links:'↗'};box.innerHTML=fields.filter(f=>!['name','about','username'].includes(f.key)).map(f=>{const v=displayValue(f,p);return `<div class="profile-detail-row">${icons[f.key]?`<span class="profile-detail-icon">${icons[f.key]}</span>`:''}<div class="profile-detail-copy"><small>${f.label}</small><b>${v?escapeHTML(v):'अभी नहीं जोड़ा गया'}</b></div></div>`;}).join('');};
  function renderEditRows(){
   const p=profile(),box=$('profileEditRows');
   const groups=[
-   {title:'Intro / परिचय',keys:['name','about','username','phone','links']},
+   {title:'',keys:['name','about','username','phone','links']},
    {title:'Personal details / व्यक्तिगत जानकारी',keys:['father','school','className','roll','section']}
   ];
-  box.innerHTML=groups.map(g=>`<section class="profile-edit-group"><h3>${g.title}</h3>${g.keys.map(key=>{
+  box.innerHTML=groups.map(g=>`<section class="profile-edit-group">${g.title?`<h3>${g.title}</h3>`:''}${g.keys.map(key=>{
    const f=fields.find(x=>x.key===key),v=p[f.key]||'';
    const control=f.select?`<select id="edit_${f.key}"><option value="">कक्षा चुनें</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${String(v)===String(i+1)?'selected':''}>कक्षा ${i+1}</option>`).join('')}</select>`:`<input id="edit_${f.key}" type="text" maxlength="${f.key==='about'?180:70}" value="${escapeHTML(v)}" placeholder="${f.placeholder}">`;
-   return `<div class="profile-edit-row" data-profile-key="${f.key}"><div class="profile-edit-row-head"><div><small>${f.label}${f.required?' *':''}</small><b id="value_${f.key}">${v?escapeHTML(f.key==='className'?'कक्षा '+v:v):'जानकारी जोड़ें'}</b></div><button type="button" class="profile-pencil" onclick="toggleProfileField('${f.key}')" aria-label="${f.label} बदलें">✎</button></div><div class="profile-inline-control" id="control_${f.key}" style="display:none">${control}<button type="button" class="profile-field-save" onclick="saveProfileField('${f.key}')">सेव</button></div></div>`;
-  }).join('')}</section>`).join('')+`<section class="profile-edit-group"><h3>Category / श्रेणी</h3><div class="profile-edit-row"><div class="profile-edit-row-head"><div><small>प्रोफाइल प्रकार</small><b>विद्यार्थी</b></div><span class="profile-category-icon">🎓</span></div></div></section>`;
+   return `<div class="profile-edit-row" data-profile-key="${f.key}"><div class="profile-edit-row-head"><div><small>${f.label}${f.required?' *':''}</small><b id="value_${f.key}">${v?escapeHTML(f.key==='className'?'कक्षा '+v:v):''}</b></div><button type="button" class="profile-pencil" onclick="toggleProfileField('${f.key}')" aria-label="${f.label} बदलें">✎</button></div><div class="profile-inline-control" id="control_${f.key}" style="display:none">${control}<button type="button" class="profile-field-save" onclick="saveProfileField('${f.key}')">सेव</button></div></div>`;
+  }).join('')}</section>`).join('');
  }
  window.enterStudentProfileEdit=function(){editing=true;$('profileViewMode').style.display='none';$('profileEditMode').style.display='block';$('profileScreenTitle').textContent='Edit profile';$('profileModernUI').querySelector('.profile-header-edit').style.display='none';renderEditRows();photo(profile().photo||'');window.scrollTo(0,0);};
  window.toggleProfileField=function(key){const c=$('control_'+key);if(!c)return;const opening=c.style.display==='none';c.style.display=opening?'flex':'none';if(opening){const el=$('edit_'+key);el?.focus();}};
- window.saveProfileField=function(key){const f=fields.find(x=>x.key===key),el=$('edit_'+key);if(!f||!el)return;const value=el.value.trim();if(f.required&&!value){alert(f.label+' भरना जरूरी है।');return;}const p=profile();p[key]=value;if(!persistProfileData(p)){alert('जानकारी सेव नहीं हो सकी।');return;}const val=$('value_'+key);if(val)val.textContent=value?(key==='className'?'कक्षा '+value:value):'जानकारी जोड़ें';$('control_'+key).style.display='none';$('profileSaveStatus').textContent='✓ '+f.label+' सेव हो गया।';renderModernStudentProfile();};
+ window.saveProfileField=function(key){const f=fields.find(x=>x.key===key),el=$('edit_'+key);if(!f||!el)return;const value=el.value.trim();if(f.required&&!value){alert(f.label+' भरना जरूरी है।');return;}const p=profile();p[key]=value;if(!persistProfileData(p)){alert('जानकारी सेव नहीं हो सकी।');return;}const val=$('value_'+key);if(val)val.textContent=value?(key==='className'?'कक्षा '+value:value):'';$('control_'+key).style.display='none';$('profileSaveStatus').textContent='✓ '+f.label+' सेव हो गया।';renderModernStudentProfile();};
  window.finishStudentProfileEdit=function(){const p=profile();for(const f of fields){const el=$('edit_'+f.key);if(el){const value=el.value.trim();if(f.required&&!value){alert(f.label+' भरना जरूरी है।');el.focus();return;}p[f.key]=value;}}if(!persistProfileData(p)){alert('प्रोफाइल सेव नहीं हो सकी।');return;}editing=false;$('profileEditMode').style.display='none';$('profileViewMode').style.display='block';$('profileScreenTitle').textContent='Profile';$('profileModernUI').querySelector('.profile-header-edit').style.display='block';$('profileSaveStatus').textContent='✓ आपकी प्रोफाइल सेव हो गई।';renderModernStudentProfile();};
  window.cancelStudentProfileEdit=function(){editing=false;loadStudentProfile();$('profileEditMode').style.display='none';$('profileViewMode').style.display='block';$('profileScreenTitle').textContent='Profile';$('profileModernUI').querySelector('.profile-header-edit').style.display='block';renderModernStudentProfile();};
  const oldLoad=loadStudentProfile;loadStudentProfile=function(){oldLoad();renderModernStudentProfile();};
@@ -893,6 +893,74 @@ const __finalHome=showHome;showHome=function(){document.body.classList.remove('v
  .bottom-nav-item small{font-size:10px!important}
  @media(max-width:380px){.bottom-nav{height:66px!important}.bottom-nav-item span{font-size:26px!important}}
  `;document.head.appendChild(st);
+})();
+
+
+/* ===== FINAL MOBILE PROFILE + STUDY LAYOUT FIXES ===== */
+(function(){
+ const st=document.createElement('style');
+ st.textContent=`
+  /* Profile edit: one clean section title only; no category block */
+  #profileEditRows .profile-edit-group:first-child h3{display:none!important}
+  #profileEditRows .profile-edit-group:last-child h3{display:block!important}
+  .profile-edit-row-head b:empty{display:none!important}
+  .profile-edit-row-head>div{min-width:0}
+  .profile-view-about{display:block;min-height:0!important;padding:12px 8px!important}
+  .profile-view-about b{color:#c3ccd8!important;font-size:17px!important;line-height:1.45}
+  .profile-detail-icon:empty{display:none!important}
+  .profile-camera{display:grid!important;place-items:center!important}
+  .profile-camera svg{display:block;width:28px;height:28px}
+  .profile-edit-photo-wrap .profile-camera{right:0;bottom:0;width:54px;height:54px}
+  /* Study and test workspace uses the full phone height without a giant chapter box */
+  body.view-study #studyCard{
+    justify-content:space-evenly!important;
+    gap:clamp(6px,1.1dvh,12px)!important;
+    padding:clamp(10px,2.5vw,16px)!important;
+    overflow-y:auto!important;
+  }
+  body.view-study #studyCard textarea#question{
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    resize:none!important;
+    line-height:1.4!important;
+  }
+  body.view-study.has-answer #studyCard textarea#question{
+    height:48px!important;min-height:48px!important;max-height:48px!important;
+  }
+  body.view-study #studyCard label{margin:4px 0 2px!important}
+  body.view-study #studyCard select{min-height:40px!important}
+  body.view-study #studyCard .voice-controls button{min-height:40px!important}
+  body.view-study #studyCard #askBtn{min-height:44px!important}
+  /* Larger, clearer menu icons */
+  .menu-item{font-size:16px!important;min-height:44px!important}
+  .menu-item .menu-icon,.menu-item>span:first-child{font-size:23px!important}
+ `;
+ document.head.appendChild(st);
+})();
+
+/* Pull down at the top of the active page to refresh. */
+(function(){
+ let startY=0,startX=0,canPull=false;
+ const getActiveScroller=target=>{
+   const candidates=[target.closest('#studentProfileCard'),target.closest('#studyCard'),
+     target.closest('#progressCard'),target.closest('#publicDirectoryCard')].filter(Boolean);
+   return candidates.find(el=>el.scrollHeight>el.clientHeight+4)||null;
+ };
+ document.addEventListener('touchstart',e=>{
+   if(!e.touches||e.touches.length!==1||document.getElementById('studentCropModal')?.classList.contains('open')){canPull=false;return;}
+   const t=e.touches[0],scroller=getActiveScroller(e.target);
+   canPull=(!scroller||scroller.scrollTop<=0)&&window.scrollY<=2;
+   startY=t.clientY;startX=t.clientX;
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+   if(!canPull||!e.changedTouches||!e.changedTouches.length)return;
+   const t=e.changedTouches[0],dy=t.clientY-startY,dx=Math.abs(t.clientX-startX);
+   canPull=false;
+   if(dy>115&&dx<75){location.reload();}
+ },{passive:true});
 })();
 
 </script></body></html>
